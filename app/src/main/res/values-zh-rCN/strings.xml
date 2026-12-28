@@ -224,6 +224,8 @@
     <string name="folder_add_failed_title">无法添加该文件夹</string>
     <string name="folder_add_failed_body">该文件夹来自的应用（例如云盘应用）只临时提供访问，不允许 LeemosTodos 之后继续读取。请将文件下载到手机，再从内部存储或 SD 卡中选择文件夹。</string>
     <string name="got_it">知道了</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_about_body">无广告、无需账号、不联网的文档阅读器：你的文件永远不会离开手机。</string>
     <plurals name="search_indexing">
         <item quantity="other">正在为文件夹建立索引… 已找到 %d 个文档</item>
     </plurals>

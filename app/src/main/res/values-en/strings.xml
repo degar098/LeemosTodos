@@ -224,6 +224,8 @@
     <string name="folder_add_failed_title">Couldn’t add the folder</string>
     <string name="folder_add_failed_body">The app that folder comes from (a cloud app, for example) only lends it for a moment and doesn’t let LeemosTodos keep reading it later. Download the files to your phone and choose the folder from internal storage or the SD card.</string>
     <string name="got_it">Got it</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_body">Document reader with no ads, no accounts and no internet: your files never leave your phone.</string>
     <plurals name="search_indexing">
         <item quantity="one">Indexing your folder… %d document found</item>
         <item quantity="other">Indexing your folder… %d documents found</item>

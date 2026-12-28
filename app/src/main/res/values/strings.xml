@@ -225,6 +225,8 @@
     <string name="folder_add_failed_title">No se pudo agregar la carpeta</string>
     <string name="folder_add_failed_body">La app de donde viene esa carpeta (por ejemplo, una app de nube) solo la presta por un momento y no deja que LeemosTodos la siga leyendo después. Descarga los archivos al teléfono y elige la carpeta desde el almacenamiento interno o la tarjeta SD.</string>
     <string name="got_it">Entendido</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_about_body">Lector de documentos sin anuncios, sin cuentas y sin internet: tus archivos nunca salen del teléfono.</string>
     <plurals name="search_indexing">
         <item quantity="one">Indexando tu carpeta… %d documento encontrado</item>
         <item quantity="other">Indexando tu carpeta… %d documentos encontrados</item>

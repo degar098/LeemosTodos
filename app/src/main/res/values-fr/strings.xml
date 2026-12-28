@@ -224,6 +224,8 @@
     <string name="folder_add_failed_title">Impossible d’ajouter le dossier</string>
     <string name="folder_add_failed_body">L’app d’où vient ce dossier (une app de cloud, par exemple) ne le prête qu’un instant et ne permet pas à LeemosTodos de continuer à le lire ensuite. Télécharge les fichiers sur ton téléphone et choisis le dossier dans le stockage interne ou sur la carte SD.</string>
     <string name="got_it">Compris</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_about_body">Lecteur de documents sans pub, sans compte et sans internet : tes fichiers ne quittent jamais ton téléphone.</string>
     <plurals name="search_indexing">
         <item quantity="one">Indexation de ton dossier… %d document trouvé</item>
         <item quantity="other">Indexation de ton dossier… %d documents trouvés</item>

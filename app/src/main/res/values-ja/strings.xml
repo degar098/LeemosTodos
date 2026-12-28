@@ -224,6 +224,8 @@
     <string name="folder_add_failed_title">フォルダを追加できませんでした</string>
     <string name="folder_add_failed_body">そのフォルダの提供元アプリ（クラウドアプリなど）は一時的にしかアクセスを許可せず、LeemosTodos が後から読み続けることができません。ファイルをスマートフォンにダウンロードし、内部ストレージまたは SD カードからフォルダを選んでください。</string>
     <string name="got_it">わかりました</string>
+    <string name="settings_about">このアプリについて</string>
+    <string name="settings_about_body">広告なし・アカウント不要・インターネット不要のドキュメントリーダー。ファイルがスマートフォンの外に出ることはありません。</string>
     <plurals name="search_indexing">
         <item quantity="other">フォルダをインデックス化中… %d 件のドキュメントが見つかりました</item>
     </plurals>

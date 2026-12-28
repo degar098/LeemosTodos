@@ -224,6 +224,8 @@
     <string name="folder_add_failed_title">Impossibile aggiungere la cartella</string>
     <string name="folder_add_failed_body">L’app da cui proviene quella cartella (ad esempio un’app cloud) la presta solo per un momento e non permette a LeemosTodos di continuare a leggerla dopo. Scarica i file sul telefono e scegli la cartella dalla memoria interna o dalla scheda SD.</string>
     <string name="got_it">Ho capito</string>
+    <string name="settings_about">Informazioni</string>
+    <string name="settings_about_body">Lettore di documenti senza pubblicità, senza account e senza internet: i tuoi file non lasciano mai il telefono.</string>
     <plurals name="search_indexing">
         <item quantity="one">Indicizzazione della cartella… %d documento trovato</item>
         <item quantity="other">Indicizzazione della cartella… %d documenti trovati</item>

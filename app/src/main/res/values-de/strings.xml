@@ -224,6 +224,8 @@
     <string name="folder_add_failed_title">Der Ordner konnte nicht hinzugefügt werden</string>
     <string name="folder_add_failed_body">Die App, aus der dieser Ordner stammt (zum Beispiel eine Cloud-App), stellt ihn nur kurz bereit und erlaubt LeemosTodos nicht, ihn später weiter zu lesen. Lade die Dateien auf dein Handy und wähle den Ordner im internen Speicher oder auf der SD-Karte.</string>
     <string name="got_it">Verstanden</string>
+    <string name="settings_about">Über die App</string>
+    <string name="settings_about_body">Dokumentenleser ohne Werbung, ohne Konten und ohne Internet: Deine Dateien verlassen nie dein Handy.</string>
     <plurals name="search_indexing">
         <item quantity="one">Ordner wird indiziert… %d Dokument gefunden</item>
         <item quantity="other">Ordner wird indiziert… %d Dokumente gefunden</item>

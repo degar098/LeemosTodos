@@ -90,7 +90,7 @@
     <string name="zoom_in">Zoomer</string>
     <string name="sheet_too_big">Feuille très volumineuse : les %1$s premières lignes contenant des données sont affichées.</string>
     <string name="cell_title">Cellule %1$s</string>
-    <string name="book_position_page">P. %1$d sur %2$d · </string>
+    <string name="book_position_page">P. %1$d sur %2$d</string>
     <string name="book_position_percent">%1$d %% du livre</string>
     <string name="toc">Table des matières</string>
     <string name="previous_page">Page précédente</string>

@@ -90,7 +90,7 @@
     <string name="zoom_in">Ingrandisci</string>
     <string name="sheet_too_big">Foglio molto grande: vengono mostrate le prime %1$s righe con dati.</string>
     <string name="cell_title">Cella %1$s</string>
-    <string name="book_position_page">Pag. %1$d di %2$d · </string>
+    <string name="book_position_page">Pag. %1$d di %2$d</string>
     <string name="book_position_percent">%1$d%% del libro</string>
     <string name="toc">Indice</string>
     <string name="previous_page">Pagina precedente</string>

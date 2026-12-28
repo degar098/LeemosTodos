@@ -90,7 +90,7 @@
     <string name="zoom_in">放大</string>
     <string name="sheet_too_big">工作表过大：仅显示前 %1$s 行有数据的内容。</string>
     <string name="cell_title">单元格 %1$s</string>
-    <string name="book_position_page">第 %1$d / %2$d 页 · </string>
+    <string name="book_position_page">第 %1$d / %2$d 页</string>
     <string name="book_position_percent">全书 %1$d%%</string>
     <string name="toc">目录</string>
     <string name="previous_page">上一页</string>

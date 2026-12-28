@@ -90,7 +90,7 @@
     <string name="zoom_in">Vergrößern</string>
     <string name="sheet_too_big">Sehr großes Blatt: Die ersten %1$s Zeilen mit Daten werden angezeigt.</string>
     <string name="cell_title">Zelle %1$s</string>
-    <string name="book_position_page">S. %1$d von %2$d · </string>
+    <string name="book_position_page">S. %1$d von %2$d</string>
     <string name="book_position_percent">%1$d %% des Buches</string>
     <string name="toc">Inhaltsverzeichnis</string>
     <string name="previous_page">Vorherige Seite</string>

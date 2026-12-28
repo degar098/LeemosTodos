@@ -225,8 +225,9 @@ fun BookReaderOverlay(
 
 private fun positionText(locator: Locator?, pageInfo: PageInfo?): String {
     val percent = ((locator?.locations?.totalProgression ?: 0.0) * 100).toInt().coerceIn(0, 100)
-    val page = pageInfo?.let { tr(R.string.book_position_page, it.page, it.total) }.orEmpty()
-    return page + tr(R.string.book_position_percent, percent)
+    val page = pageInfo?.let { tr(R.string.book_position_page, it.page, it.total) }
+    // Joined here: Android trims the trailing space a string resource would need.
+    return listOfNotNull(page, tr(R.string.book_position_percent, percent)).joinToString(" · ")
 }
 
 @Composable

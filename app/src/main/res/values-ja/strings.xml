@@ -90,7 +90,7 @@
     <string name="zoom_in">拡大</string>
     <string name="sheet_too_big">非常に大きなシートです：データのある最初の %1$s 行を表示しています。</string>
     <string name="cell_title">セル %1$s</string>
-    <string name="book_position_page">%1$d / %2$d ページ · </string>
+    <string name="book_position_page">%1$d / %2$d ページ</string>
     <string name="book_position_percent">本全体の %1$d%%</string>
     <string name="toc">目次</string>
     <string name="previous_page">前のページ</string>

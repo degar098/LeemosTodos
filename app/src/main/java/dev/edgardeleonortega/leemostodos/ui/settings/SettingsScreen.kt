@@ -72,6 +72,7 @@ fun SettingsScreen() {
     LaunchedEffect(Unit) { cacheBytes = CacheJanitor.clearableBytes(cacheContext) }
     var showWidgetContent by remember { mutableStateOf(false) }
     val language = remember { AppLocale.current(context) }
+    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
     var showLanguages by remember { mutableStateOf(false) }
     var showFonts by remember { mutableStateOf(false) }
     val uiFont = UiFontPrefs.current
@@ -186,6 +187,14 @@ fun SettingsScreen() {
                     leadingContent = { Icon(PixelIcons.GridView, contentDescription = null) },
                     headlineContent = { Text(tr(R.string.settings_widget_content)) },
                     supportingContent = { Text(widgetContent.label()) },
+                )
+            }
+            item { SectionTitle(tr(R.string.settings_about)) }
+            item {
+                ListItem(
+                    leadingContent = { Icon(PixelIcons.Info, contentDescription = null) },
+                    headlineContent = { Text("${tr(R.string.app_name)} $version") },
+                    supportingContent = { Text(tr(R.string.settings_about_body)) },
                 )
             }
         }

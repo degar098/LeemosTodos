@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pixel icon "library" for the home screen widget (same art as PixelIcons). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+    <path android:fillColor="#8B5A2B" android:pathData="M1,13h14.02v1.02h-14.02z"/>
+    <path android:fillColor="#E5484D" android:pathData="M2,3h1.02v2.02h-1.02zM1,6h2.02v5.02h-2.02z"/>
+    <path android:fillColor="#D4A0FA" android:pathData="M14,3h1.02v2.02h-1.02zM13,6h2.02v5.02h-2.02z"/>
+    <path android:fillColor="#3DB05C" android:pathData="M8,4h1.02v2.02h-1.02zM7,7h2.02v4.02h-2.02z"/>
+    <path android:fillColor="#6CC6FF" android:pathData="M5,5h1.02v2.02h-1.02zM4,8h2.02v3.02h-2.02z"/>
+    <path android:fillColor="#F6C445" android:pathData="M11,6h1.02v2.02h-1.02zM10,9h2.02v2.02h-2.02z"/>
+    <path android:fillColor="#FF9C9C" android:pathData="M1,3h1.02v2.02h-1.02zM1,5h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#EBD1FF" android:pathData="M13,3h1.02v2.02h-1.02zM13,5h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#93E2A4" android:pathData="M7,4h1.02v2.02h-1.02zM7,6h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#B5E3FD" android:pathData="M4,5h1.02v2.02h-1.02zM4,7h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#FFE68F" android:pathData="M10,6h1.02v2.02h-1.02zM10,8h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#A3262B" android:pathData="M1,11h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#1C6EA4" android:pathData="M4,11h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#23793D" android:pathData="M7,11h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#B45F1C" android:pathData="M10,11h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#B077F2" android:pathData="M13,11h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#1B1B1F" android:pathData="M0,2h4.02v1.02h-4.02zM12,2h4.02v1.02h-4.02zM0,3h1.02v9.02h-1.02zM3,3h1.02v1.02h-1.02zM6,3h4.02v1.02h-4.02zM12,3h1.02v2.02h-1.02zM15,3h1.02v9.02h-1.02zM3,4h4.02v1.02h-4.02zM9,4h1.02v1.02h-1.02zM3,5h1.02v7.02h-1.02zM6,5h1.02v7.02h-1.02zM9,5h4.02v1.02h-4.02zM9,6h1.02v6.02h-1.02zM12,6h1.02v6.02h-1.02zM0,12h16.02v1.02h-16.02zM0,13h1.02v1.02h-1.02zM15,13h1.02v1.02h-1.02zM0,14h16.02v1.02h-16.02z"/>
+</vector>

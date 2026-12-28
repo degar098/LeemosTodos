@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pixel icon "fmt_ppt" for the home screen widget (same art as PixelIcons). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+    <path android:fillColor="#FFFFFF" android:pathData="M3,2h7.02v3.02h-7.02zM3,5h10.02v2.02h-10.02zM2,8h3.02v1.02h-3.02zM6,8h3.02v1.02h-3.02zM10,8h3.02v1.02h-3.02zM2,9h1.02v1.02h-1.02zM4,9h1.02v1.02h-1.02zM6,9h1.02v1.02h-1.02zM8,9h1.02v1.02h-1.02zM11,9h1.02v4.02h-1.02zM2,10h3.02v1.02h-3.02zM6,10h3.02v1.02h-3.02zM2,11h1.02v2.02h-1.02zM6,11h1.02v2.02h-1.02z"/>
+    <path android:fillColor="#EA8C2E" android:pathData="M1,9h1.02v3.02h-1.02zM3,9h1.02v1.02h-1.02zM5,9h1.02v2.02h-1.02zM7,9h1.02v1.02h-1.02zM9,9h2.02v2.02h-2.02zM12,9h3.02v3.02h-3.02zM3,11h3.02v1.02h-3.02zM7,11h4.02v1.02h-4.02z"/>
+    <path android:fillColor="#B45F1C" android:pathData="M1,12h1.02v1.02h-1.02zM3,12h3.02v1.02h-3.02zM7,12h4.02v1.02h-4.02zM12,12h3.02v1.02h-3.02z"/>
+    <path android:fillColor="#F8BA6C" android:pathData="M1,8h1.02v1.02h-1.02zM5,8h1.02v1.02h-1.02zM9,8h1.02v1.02h-1.02zM13,8h2.02v1.02h-2.02z"/>
+    <path android:fillColor="#D4D4D8" android:pathData="M11,3h1.02v1.02h-1.02z"/>
+    <path android:fillColor="#1B1B1F" android:pathData="M2,1h9.02v1.02h-9.02zM2,2h1.02v5.02h-1.02zM10,2h2.02v1.02h-2.02zM10,3h1.02v1.02h-1.02zM12,3h1.02v1.02h-1.02zM10,4h4.02v1.02h-4.02zM13,5h1.02v2.02h-1.02zM0,7h16.02v1.02h-16.02zM0,8h1.02v5.02h-1.02zM15,8h1.02v5.02h-1.02zM0,13h16.02v1.02h-16.02zM2,14h12.02v1.02h-12.02z"/>
+</vector>

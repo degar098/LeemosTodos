@@ -1,0 +1,32 @@
+*.iml
+.gradle
+/local.properties
+local.properties
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Kotlin
+.kotlin/
+
+# Android Studio: configuración local de cada equipo
+/.idea/
+
+# Firma de la app: nunca al repositorio
+*.jks
+*.keystore
+keystore.properties
+
+# Compilados
+*.apk
+*.aab
+/app/release/
+
+# Documentos de prueba: pesados y con derechos de autor
+*.cbr
+*.cbz
+*.epub
+*.fb2
+*.pdf

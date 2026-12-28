@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Internal storage -->
+    <external-path name="interno" path="." />
+    <!-- SD cards and other volumes -->
+    <root-path name="raiz" path="/storage" />
+</paths>

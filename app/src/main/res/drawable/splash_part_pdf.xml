@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch animation: PDF sheet, with its own outline. Same grid as ic_launcher_foreground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#D4D4D8" android:pathData="M70,46h2.04v8.04h-2.04zM38,52h32.04v2.04h-32.04z"/>
+    <path android:fillColor="#E5484D" android:pathData="M42,48h2.04v2.04h-2.04zM46,48h4.04v2.04h-4.04zM40,50h2.04v2.04h-2.04zM44,50h2.04v2.04h-2.04zM48,50h2.04v2.04h-2.04z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M38,46h32.04v2.04h-32.04zM38,48h4.04v2.04h-4.04zM44,48h2.04v2.04h-2.04zM50,48h2.04v4.04h-2.04zM68,48h2.04v4.04h-2.04zM38,50h2.04v2.04h-2.04zM42,50h2.04v2.04h-2.04zM46,50h2.04v2.04h-2.04zM52,50h16.04v2.04h-16.04z"/>
+    <path android:fillColor="#9A9AA3" android:pathData="M52,48h16.04v2.04h-16.04z"/>
+    <path android:fillColor="#1B1B1F" android:pathData="M38,44h34.04v2.04h-34.04zM36,46h2.04v8.04h-2.04zM72,46h2.04v8.04h-2.04zM68,54h4.04v2.04h-4.04z"/>
+</vector>

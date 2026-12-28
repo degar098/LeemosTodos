@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch animation: big book (bottom), with its own outline. Same grid as ic_launcher_foreground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#A3262B" android:pathData="M74,70h2.04v8.04h-2.04z"/>
+    <path android:fillColor="#FBF6EA" android:pathData="M34,76h40.04v2.04h-40.04z"/>
+    <path android:fillColor="#E5484D" android:pathData="M32,72h4.04v4.04h-4.04zM42,72h22.04v4.04h-22.04zM70,72h4.04v4.04h-4.04zM36,74h6.04v2.04h-6.04zM64,74h6.04v2.04h-6.04zM32,76h2.04v2.04h-2.04zM34,78h40.04v2.04h-40.04z"/>
+    <path android:fillColor="#F6C445" android:pathData="M36,72h6.04v2.04h-6.04zM64,72h6.04v2.04h-6.04z"/>
+    <path android:fillColor="#FF9C9C" android:pathData="M32,70h42.04v2.04h-42.04z"/>
+    <path android:fillColor="#1B1B1F" android:pathData="M32,68h44.04v2.04h-44.04zM30,70h2.04v8.04h-2.04zM76,70h2.04v8.04h-2.04zM32,78h2.04v2.04h-2.04zM74,78h2.04v2.04h-2.04zM34,80h40.04v2.04h-40.04z"/>
+</vector>

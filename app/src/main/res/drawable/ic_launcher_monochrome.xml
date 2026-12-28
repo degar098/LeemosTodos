@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon (Android 13+): silhouette of the stack; the system tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M45,33h19.5v4.5h-19.5zM45,37.5h12v1.5h-12zM60,37.5h4.5v7.5h-4.5zM45,39h7.5v3h-7.5zM55.5,39h1.5v6h-1.5zM45,42h3v3h-3zM51,42h1.5v3h-1.5zM45,45h1.5v4.5h-1.5zM61.5,45h3v4.5h-3zM46.5,46.5h15v3h-15zM42,48h3v3h-3zM64.5,48h3v6h-3zM46.5,49.5h1.5v1.5h-1.5zM51,49.5h1.5v7.5h-1.5zM42,51h1.5v6h-1.5zM45,51h1.5v6h-1.5zM48,51h1.5v6h-1.5zM52.5,51h12v3h-12zM43.5,52.5h1.5v4.5h-1.5zM46.5,52.5h1.5v4.5h-1.5zM49.5,52.5h1.5v4.5h-1.5zM37.5,54h4.5v3h-4.5zM52.5,54h4.5v3h-4.5zM63,54h1.5v9h-1.5zM37.5,57h1.5v3h-1.5zM39,58.5h24v1.5h-24zM39,60h3v3h-3zM48,60h1.5v3h-1.5zM54,60h9v3h-9zM64.5,60h6v3h-6zM39,63h1.5v7.5h-1.5zM69,63h1.5v9h-1.5zM40.5,64.5h28.5v3h-28.5zM37.5,66h1.5v6h-1.5zM45,67.5h16.5v3h-16.5zM66,67.5h3v3h-3zM40.5,69h4.5v1.5h-4.5zM61.5,69h4.5v1.5h-4.5zM39,72h30v1.5h-30z"/>
+</vector>

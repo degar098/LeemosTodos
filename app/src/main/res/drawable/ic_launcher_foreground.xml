@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LeemosTodos launcher icon, foreground: a stack of formats (book, comic, manga, PDF, slide) in 36 x 36 pixel art over the 72 dp visible area. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#A3262B" android:pathData="M74,70h2.04v8.04h-2.04z"/>
+    <path android:fillColor="#F29E4C" android:pathData="M42,26h26.04v4.04h-26.04z"/>
+    <path android:fillColor="#3DB05C" android:pathData="M46,38h4.04v4.04h-4.04z"/>
+    <path android:fillColor="#D4D4D8" android:pathData="M66,30h2.04v16.04h-2.04zM42,44h24.04v2.04h-24.04zM70,46h2.04v8.04h-2.04zM38,52h32.04v2.04h-32.04z"/>
+    <path android:fillColor="#FBF6EA" android:pathData="M58,54h8.04v2.04h-8.04zM34,58h32.04v2.04h-32.04zM36,66h38.04v2.04h-38.04zM34,76h40.04v2.04h-40.04z"/>
+    <path android:fillColor="#E5484D" android:pathData="M58,32h4.04v10.04h-4.04zM42,48h2.04v2.04h-2.04zM46,48h4.04v2.04h-4.04zM40,50h2.04v2.04h-2.04zM44,50h2.04v2.04h-2.04zM48,50h2.04v2.04h-2.04zM38,62h8.04v4.04h-8.04zM32,72h4.04v4.04h-4.04zM42,72h22.04v4.04h-22.04zM70,72h4.04v4.04h-4.04zM36,74h6.04v2.04h-6.04zM64,74h6.04v2.04h-6.04zM32,76h2.04v2.04h-2.04zM34,78h40.04v2.04h-40.04z"/>
+    <path android:fillColor="#6CC6FF" android:pathData="M52,34h4.04v8.04h-4.04zM48,62h6.04v4.04h-6.04z"/>
+    <path android:fillColor="#7E4BC2" android:pathData="M66,54h2.04v8.04h-2.04z"/>
+    <path android:fillColor="#B077F2" android:pathData="M32,56h26.04v2.04h-26.04zM32,58h2.04v4.04h-2.04zM34,60h32.04v2.04h-32.04z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M42,30h24.04v2.04h-24.04zM42,32h16.04v2.04h-16.04zM62,32h4.04v10.04h-4.04zM42,34h10.04v4.04h-10.04zM56,34h2.04v8.04h-2.04zM42,38h4.04v4.04h-4.04zM50,38h2.04v4.04h-2.04zM42,42h2.04v2.04h-2.04zM64,42h2.04v2.04h-2.04zM38,46h32.04v2.04h-32.04zM38,48h4.04v2.04h-4.04zM44,48h2.04v2.04h-2.04zM50,48h2.04v4.04h-2.04zM68,48h2.04v4.04h-2.04zM38,50h2.04v2.04h-2.04zM42,50h2.04v2.04h-2.04zM46,50h2.04v2.04h-2.04zM52,50h16.04v2.04h-16.04z"/>
+    <path android:fillColor="#F6C445" android:pathData="M34,64h4.04v2.04h-4.04zM46,64h2.04v2.04h-2.04zM54,64h20.04v2.04h-20.04zM34,66h2.04v4.04h-2.04zM36,68h38.04v2.04h-38.04zM36,72h6.04v2.04h-6.04zM64,72h6.04v2.04h-6.04z"/>
+    <path android:fillColor="#9A9AA3" android:pathData="M52,48h16.04v2.04h-16.04z"/>
+    <path android:fillColor="#5C5C66" android:pathData="M44,42h20.04v2.04h-20.04z"/>
+    <path android:fillColor="#C98A1E" android:pathData="M74,62h2.04v8.04h-2.04z"/>
+    <path android:fillColor="#FF9C9C" android:pathData="M32,70h42.04v2.04h-42.04z"/>
+    <path android:fillColor="#D9B8FF" android:pathData="M32,54h26.04v2.04h-26.04z"/>
+    <path android:fillColor="#FFE68F" android:pathData="M34,62h4.04v2.04h-4.04zM46,62h2.04v2.04h-2.04zM54,62h20.04v2.04h-20.04z"/>
+    <path android:fillColor="#1B1B1F" android:pathData="M42,24h26.04v2.04h-26.04zM40,26h2.04v20.04h-2.04zM68,26h2.04v20.04h-2.04zM38,44h2.04v2.04h-2.04zM70,44h2.04v2.04h-2.04zM36,46h2.04v8.04h-2.04zM72,46h2.04v8.04h-2.04zM32,52h4.04v2.04h-4.04zM30,54h2.04v8.04h-2.04zM68,54h4.04v2.04h-4.04zM58,56h8.04v2.04h-8.04zM68,56h2.04v6.04h-2.04zM70,60h6.04v2.04h-6.04zM32,62h2.04v8.04h-2.04zM76,62h2.04v16.04h-2.04zM30,70h2.04v8.04h-2.04zM32,78h2.04v2.04h-2.04zM74,78h2.04v2.04h-2.04zM34,80h40.04v2.04h-40.04z"/>
+</vector>

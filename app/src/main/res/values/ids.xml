@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Contenedor del fragment de Readium (id fijo para que Android lo restaure al girar). -->
+    <item name="readium_container" type="id" />
+</resources>

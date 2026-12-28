@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/library.png" width="200" alt="Biblioteca">
-  <img src="docs/screenshots/reader.png" width="200" alt="Lector de libros">
-  <img src="docs/screenshots/pages.png" width="200" alt="Visor de páginas">
+  <img src="docs/screenshots/library.jpg" width="200" alt="Biblioteca">
+  <img src="docs/screenshots/reader.jpg" width="200" alt="Lector de libros">
+  <img src="docs/screenshots/pages.jpg" width="200" alt="Visor de páginas">
 </p>
 
 LeemosTodos es un lector para todos los formatos que tengo en el teléfono: libros, cómics, manga y documentos de oficina. Antes también incluía un gestor de archivos; esa parte ahora es su propia app, **Gestionando**, para que LeemosTodos siga siendo un lector enfocado que no necesita permisos de almacenamiento. Está hecho de forma nativa en Kotlin y Jetpack Compose, con un estilo pixel art propio.

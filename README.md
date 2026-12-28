@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/library.png" width="200" alt="Library">
-  <img src="docs/screenshots/reader.png" width="200" alt="Book reader">
-  <img src="docs/screenshots/pages.png" width="200" alt="Page viewer">
+  <img src="docs/screenshots/library.jpg" width="200" alt="Library">
+  <img src="docs/screenshots/reader.jpg" width="200" alt="Book reader">
+  <img src="docs/screenshots/pages.jpg" width="200" alt="Page viewer">
 </p>
 
 LeemosTodos ("we all read") is a reader for every format I keep on my phone — books, comics, manga and office documents. It once included a file manager too; that part now lives in its own app, **Gestionando**, so LeemosTodos can stay a focused reader that needs no storage permissions. Everything is built natively in Kotlin and Jetpack Compose with a hand-made pixel-art look.

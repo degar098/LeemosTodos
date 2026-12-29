@@ -30,7 +30,7 @@ class LeemosTodosApp : Application() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        // Follow the phone language if the user changes it while the app is in "system" mode.
+        // Follow the phone language while in "system" mode.
         L10n.init(this)
     }
 }

@@ -196,7 +196,7 @@ class XlsxWorkbook private constructor(private val pkg: OoxmlPackage) : Closeabl
         }
 
         val lastRow = rows.maxOfOrNull { it.index } ?: -1
-        // No intermediate lists: a sheet with rows down to 1,048,576 would allocate a million
+        // No intermediate lists, a sheet with rows down to 1,048,576 would allocate a million
         // objects.
         val visibleRows = IntArray(lastRow + 1 - hiddenRows.count { it in 0..lastRow })
         var next = 0

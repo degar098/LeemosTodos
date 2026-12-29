@@ -36,7 +36,6 @@ class Fb2Book private constructor(
     private val chapters: List<String>,
     private val images: Map<String, Fb2Image>,
     private val toc: List<TocEntry>,
-    /** From <title-info>; null when missing. */
     val title: String?,
     val author: String?,
     val language: String?,
@@ -70,7 +69,7 @@ class Fb2Book private constructor(
         /** Bump when the conversion changes so stale cached EPUBs aren't used. */
         private const val CONVERSION_VERSION = 2
 
-        /** Readium can't read FB2, so it gets this cached EPUB 3 (converted on first open). */
+        /** Readium can't read FB2, so it's converted to EPUB 3 once and cached. */
         suspend fun cachedEpub(context: Context, uri: Uri, sizeBytes: Long, fallbackTitle: String): File =
             withContext(Dispatchers.IO) {
                 val dir = File(context.cacheDir, EPUB_CACHE_DIR).apply { mkdirs() }
@@ -118,7 +117,7 @@ class Fb2Book private constructor(
             }
         }
 
-        /** FB2 has no CSS of its own; the reader theme goes on top of this. */
+        /** FB2 has no CSS of its own, the reader theme goes on top of this. */
         private const val BASE_CSS = """
 h1, h2, h3, h4 { text-align: center; margin: 1.2em 0 0.8em 0; }
 p { text-indent: 1.5em; margin: 0 0 0.35em 0; text-align: justify; }
@@ -141,7 +140,6 @@ td, th { border: 1px solid #8888; padding: 0.2em 0.4em; }
             "<!DOCTYPE html><html><head><meta charset=\"utf-8\"/>" +
                 "<style>$BASE_CSS</style></head><body>$body</body></html>"
 
-        /** Single-pass FB2 -> HTML chapters. */
         private class Fb2Converter {
             private val chapters = mutableListOf<StringBuilder>()
             private val chapterHasContent = mutableListOf<Boolean>()

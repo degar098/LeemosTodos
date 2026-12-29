@@ -18,26 +18,21 @@ class EpubImage(val path: String, val mediaType: String, val open: () -> InputSt
     constructor(path: String, bytes: ByteArray, mediaType: String) : this(path, mediaType, { ByteArrayInputStream(bytes) })
 }
 
-/** Book ready to be packaged as an EPUB (built from FB2 and DOCX). */
+/** Built from FB2/DOCX, packaged by EpubWriter. */
 class BookContent(
     val title: String?,
     val author: String?,
     val language: String?,
-    /** Full HTML documents. */
     val chapters: List<String>,
     val images: List<EpubImage>,
     val toc: List<TocEntry>,
 )
 
-/**
- * Minimal EPUB 3 for Readium: HTML chapters, images and a nav.xhtml TOC.
- * Chapters sit next to the images/ folder.
- */
+/** Minimal EPUB 3 for Readium: chapters, an images/ folder and nav.xhtml. */
 object EpubWriter {
 
     fun chapterFileName(index: Int) = "chapter-$index.html"
 
-    /** Each path segment encoded, ready for src/href. */
     fun hrefFor(path: String): String = path.split('/').joinToString("/") { Uri.encode(it) }
 
     fun write(target: File, book: BookContent, fallbackTitle: String, identifier: String) {
@@ -144,9 +139,8 @@ object EpubWriter {
     }
 
     /**
-     * Link targets copied from a document into generated HTML: web and mail links, or relative ones
-     * inside the book. Anything else (javascript:, data:, file:, intent:...) is dropped so a crafted
-     * DOCX or FB2 can't put script into the reader.
+     * Only http(s), mailto and relative links survive. javascript:, data:, intent: etc. get dropped
+     * so a crafted DOCX/FB2 can't inject script.
      */
     fun safeHref(href: String): String? {
         // Browsers ignore control chars and spaces inside a scheme ("java\tscript:"), so check without them.
@@ -173,7 +167,7 @@ object EpubWriter {
         return sb.toString()
     }
 
-    /** Sniffs the image type from magic bytes when the file doesn't say. */
+    /** Magic bytes, for when the file doesn't say. */
     fun guessImageType(bytes: ByteArray): String = when {
         bytes.size > 3 && bytes[0] == 0x89.toByte() && bytes[1] == 'P'.code.toByte() -> "image/png"
         bytes.size > 3 && bytes[0] == 'G'.code.toByte() && bytes[1] == 'I'.code.toByte() -> "image/gif"

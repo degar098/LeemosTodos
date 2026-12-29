@@ -34,7 +34,6 @@ object AppLocale {
         return AppLanguage.entries.firstOrNull { it.name == name } ?: AppLanguage.SYSTEM
     }
 
-    /** Recreates the activity so it shows the new language. */
     fun change(activity: Activity, language: AppLanguage) {
         activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, language.name).commit()
         L10n.init(activity.applicationContext)
@@ -69,7 +68,6 @@ object L10n {
         get() = checkNotNull(context) { "L10n.init() was not called" }.resources
 }
 
-/** Like getString, but usable anywhere. */
 fun tr(@StringRes id: Int, vararg args: Any): String = L10n.resources.getString(id, *args)
 
 /** [count] is also passed as the first format arg when there are no others. */

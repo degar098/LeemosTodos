@@ -79,8 +79,8 @@ object CoverExtractor {
     }
 
     /**
-     * Single pass that only reads an entry's data if it beats the current candidate. Comics are
-     * almost always in order, so in practice only page 1 gets decompressed.
+     * Only decompresses an entry if it beats the current pick. Comics are usually in order so it's
+     * basically just page 1.
      */
     private suspend fun comic(context: Context, uri: Uri): Bitmap? {
         val pfd = context.contentResolver.openFileDescriptor(uri, "r") ?: return null
@@ -306,7 +306,6 @@ object CoverExtractor {
         return decodeScaled(bytes)
     }
 
-    /** Returns the contents of the entries matching [wanted], stopping after [maxCount]. */
     private suspend fun collectEntries(
         context: Context,
         uri: Uri,

@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.Flow
 interface IndexedFileDao {
 
     /**
-     * [pattern] is already normalized with LIKE wildcards escaped. Empty matches every file of
-     * those formats.
+     * [pattern] comes normalized, with LIKE wildcards escaped. Empty matches every file of those
+     * formats.
      */
     @Query(
         """
@@ -34,10 +34,8 @@ interface IndexedFileDao {
     @Query("DELETE FROM indexed_files WHERE treeUri = :treeUri AND scanId < :scanId")
     suspend fun deleteStale(treeUri: String, scanId: Long)
 
-    /** Drops index rows of folders no longer in the library. */
     @Query("DELETE FROM indexed_files WHERE treeUri NOT IN (:treeUris)")
     suspend fun deleteOtherFolders(treeUris: List<String>)
 }
 
-/** Documents found in one library folder. */
 data class FolderCount(val treeUri: String, val count: Int)

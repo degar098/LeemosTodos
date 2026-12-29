@@ -16,11 +16,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.mapLatest
 import kotlin.math.roundToInt
 
-/** What the widget draws: the documents (with their covers) and the privacy level. */
 data class WidgetData(val items: List<WidgetItem>, val mode: WidgetContent) {
     val showTitles: Boolean get() = mode == WidgetContent.FULL
 
-    /** Reads the recents and covers from the app. */
     class Source(private val container: AppContainer) {
 
         suspend fun current(): WidgetData =
@@ -50,8 +48,8 @@ data class WidgetData(val items: List<WidgetItem>, val mode: WidgetContent) {
         }
 
         /**
-         * Widgets are drawn by the launcher, which caps how much bitmap memory they can send, so
-         * covers go small (the list shows them at 40 dp, the big tile at about 100 dp).
+         * The launcher caps how much bitmap memory a widget can send, so covers go small (40 dp in
+         * the list, ~100 dp on the big tile).
          */
         private suspend fun cover(doc: Document): Bitmap? = try {
             container.coverLoader.load(Uri.parse(doc.uri), doc.format, doc.sizeBytes)?.let(::shrink)

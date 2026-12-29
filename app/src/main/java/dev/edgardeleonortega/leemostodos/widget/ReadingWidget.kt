@@ -54,12 +54,9 @@ import dev.edgardeleonortega.leemostodos.domain.model.DocumentFormat
 import dev.edgardeleonortega.leemostodos.i18n.tr
 
 /**
- * "Continue reading" on the home screen: the unfinished recent documents, like the row at the top
- * of the library. The layout follows the widget's size:
- * - small (2x2): the latest one, big;
- * - wide (4x1, 4x2): a row of covers;
- * - tall (4x3 and up): a list with title, format and progress.
- * What it shows about the files depends on Settings > Widget (see [WidgetContent]).
+ * "Continue reading" on the home screen. The layout depends on the size: 2x2 shows the latest one
+ * big, wide ones a row of covers, 4x3 and up a list with title, format and progress. How much it
+ * says about the files depends on the widget setting (WidgetContent).
  */
 class ReadingWidget : GlanceAppWidget() {
 
@@ -116,7 +113,6 @@ private fun WidgetContentView(data: WidgetData) {
     }
 }
 
-/** "Continue reading" with the app's pixel library icon; opens the app. */
 @Composable
 private fun Header() {
     val context = LocalContext.current
@@ -292,7 +288,7 @@ private fun Progress(progress: Float) {
 private fun openApp(context: Context): Action =
     actionStartActivity(Intent(context, MainActivity::class.java))
 
-/** Opens [uri] in the reader. MainActivity checks it's a recent document before opening it. */
+/** MainActivity checks it's a recent before opening it. */
 private fun openDocument(context: Context, uri: String): Action =
     actionStartActivity(
         Intent(context, MainActivity::class.java)
@@ -315,7 +311,7 @@ private fun DocumentFormat.widgetIcon(): Int = when (this) {
     DocumentFormat.CBZ -> R.drawable.widget_ic_fmt_cbz
 }
 
-/** One document on the widget. [cover] is already scaled down for the widget's memory limit. */
+/** [cover] is already scaled down for the widget's memory limit. */
 data class WidgetItem(
     val uri: String,
     val title: String,

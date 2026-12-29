@@ -53,7 +53,6 @@ import dev.edgardeleonortega.leemostodos.ui.icons.PixelIcon as Icon
 /** "45 %" */
 fun percentLabel(progress: Float): String = tr(R.string.percent_n, (progress * 100).toInt().coerceIn(0, 100))
 
-/** Ribbon, name, progress and a remove button. */
 @Composable
 fun BookmarkRow(title: String, subtitle: String, onClick: () -> Unit, onDelete: () -> Unit) {
     Row(
@@ -75,7 +74,6 @@ fun BookmarkRow(title: String, subtitle: String, onClick: () -> Unit, onDelete: 
     }
 }
 
-/** Color bar, text, note, and edit/remove buttons. */
 @Composable
 fun HighlightRow(annotation: Annotation, onClick: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
     Row(
@@ -132,7 +130,6 @@ fun EmptyListHint(text: String) {
     )
 }
 
-/** Change a highlight's color or note, or delete it. */
 @Composable
 fun HighlightEditDialog(
     annotation: Annotation,

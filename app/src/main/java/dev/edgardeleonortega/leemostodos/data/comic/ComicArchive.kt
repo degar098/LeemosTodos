@@ -18,14 +18,8 @@ import java.io.IOException
 import java.util.zip.ZipInputStream
 
 /**
- * Opens comics.
- *
- * A CBZ is read in place: a zip can jump to any page, so pages are read straight from the
- * descriptor Android hands out and nothing is copied.
- * RAR can't seek to a page (solid archives especially), so a CBR (or a zip that only comes as a
- * stream) is extracted once into the app cache and reused next time. That cache keeps the comic
- * being read plus recent ones only while they fit in [CACHE_LIMIT_BYTES]: a manga volume
- * extracts to a few hundred MB.
+ * CBZ is read in place, a zip can seek to any page. RAR can't (solid archives especially), so a CBR
+ * is extracted once to the cache and reused. A volume is a few hundred MB, hence CACHE_LIMIT_BYTES.
  */
 object ComicArchive {
 
@@ -63,8 +57,8 @@ object ComicArchive {
     }
 
     /**
-     * Pages read from the zip as they're shown. Null when it isn't a zip, the descriptor can't
-     * seek (a cloud or chat app) or the zip can't be listed: the extraction path copes with those.
+     * Null if it's not a zip, the fd can't seek (cloud/chat apps) or listing fails. The extraction
+     * path handles those.
      */
     private fun openZipInPlace(context: Context, uri: Uri): ComicDocument? {
         val resolver = context.contentResolver
@@ -131,7 +125,7 @@ object ComicArchive {
         return result
     }
 
-    /** CBR (RAR4/RAR5), CB7 and anything else libarchive supports. */
+    /** CBR (RAR4/5), CB7, anything libarchive reads. */
     private suspend fun extractWithLibarchive(context: Context, uri: Uri, dir: File): List<ExtractedPage> {
         val result = mutableListOf<ExtractedPage>()
         val pfd = context.contentResolver.openFileDescriptor(uri, "r")
@@ -173,10 +167,9 @@ object ComicArchive {
             .map { File(dir, it.substringBefore('\t')) }
 
     /**
-     * Keeps [current], then the most recent finished extractions while the total stays under
-     * [CACHE_LIMIT_BYTES] (at most [MAX_CACHED_COMICS] comics). [current] null: called from the
-     * startup cleanup, which keeps the latest comic whatever its size (it's probably the one being
-     * read, and extracting it again is slow) and clears extractions that were interrupted.
+     * Keeps [current] plus recent extractions while under the limit (max MAX_CACHED_COMICS). With
+     * current == null (startup) the newest one stays whatever its size, it's probably the one being
+     * read.
      */
     fun pruneCache(root: File, current: File? = null) {
         val dirs = root.listFiles()?.filter { it.isDirectory } ?: return
@@ -204,8 +197,8 @@ object ComicArchive {
     }
 
     /**
-     * Deletes the extracted pages of a comic the user just finished: it's unlikely to be opened
-     * again soon, and a volume takes a few hundred MB. Call after its document is closed.
+     * Called once a comic is finished and closed. Unlikely to be reopened soon and it's a few
+     * hundred MB.
      */
     fun evict(context: Context, uri: Uri, sizeBytes: Long) {
         File(cacheRoot(context), keyFor(uri, sizeBytes)).deleteRecursively()
@@ -213,7 +206,6 @@ object ComicArchive {
 
     private fun keyFor(uri: Uri, sizeBytes: Long): String = Integer.toHexString("$uri|$sizeBytes".hashCode())
 
-    /** The comics cache folder, for the cleanup and the size shown in Settings. */
     fun cacheRoot(context: Context): File = File(context.cacheDir, CACHE_DIR)
 
     private fun sizeOf(dir: File): Long = dir.walkBottomUp().filter { it.isFile }.sumOf { it.length() }

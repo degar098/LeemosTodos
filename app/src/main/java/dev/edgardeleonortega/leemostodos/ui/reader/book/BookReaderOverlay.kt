@@ -66,8 +66,8 @@ import org.readium.r2.shared.publication.Link
 import org.readium.r2.shared.publication.Locator
 
 /**
- * Reader UI drawn over the book: top bar, bottom bar, TOC and appearance. Touches outside
- * the controls go through to the book.
+ * Drawn over the book: top/bottom bars, TOC and appearance. Touches outside the controls go to the
+ * book.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -273,7 +273,6 @@ private fun BottomBar(
 
 private enum class NavTab { TOC, BOOKMARKS, HIGHLIGHTS }
 
-/** TOC, bookmarks and highlights in one tabbed sheet. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun NavigationSheet(

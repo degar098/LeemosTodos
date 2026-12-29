@@ -8,8 +8,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
- * Drop-in for Material's Icon. Pixel icons keep their own colors: [tint] is accepted so call
- * sites don't change, but only its alpha is used, so disabled buttons still look dimmed.
+ * Drop-in for Material's Icon. Pixel icons keep their own colors, only [tint]'s alpha is used (so
+ * disabled buttons still look dimmed).
  */
 @Composable
 fun PixelIcon(

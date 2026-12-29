@@ -6,15 +6,14 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import dev.edgardeleonortega.leemostodos.domain.model.DocumentFormat
 
-/** A document found while scanning the library folder. */
 @Entity(tableName = "indexed_files", indices = [Index("treeUri")])
 data class IndexedFileEntity(
     @PrimaryKey val uri: String,
     val treeUri: String,
     val name: String,
     /**
-     * What search matches against: file name plus its folder names (minus the root), lowercased and
-     * without accents, so "berserk" finds "Berserk/Vol 01.cbz" and "cronica" finds "Crónica".
+     * What search matches: file name + folder names (minus the root), lowercase and without
+     * accents. "berserk" finds "Berserk/Vol 01.cbz", "cronica" finds "Crónica".
      */
     val searchText: String,
     /** "Reading › Novels › Fantasy" */

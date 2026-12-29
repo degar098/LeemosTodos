@@ -30,7 +30,6 @@ enum class MainTab(private val labelRes: Int, val icon: ImageVector) {
     val label: String get() = tr(labelRes)
 }
 
-/** Bottom bar with Library, Recents and Settings. */
 @Composable
 fun MainScreen(
     tab: MainTab,

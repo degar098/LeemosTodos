@@ -54,7 +54,6 @@ import dev.edgardeleonortega.leemostodos.ui.icons.PixelIcons
 import kotlinx.coroutines.delay
 import dev.edgardeleonortega.leemostodos.ui.icons.PixelIcon as Icon
 
-/** Where it is (chapter, if any) and the surrounding text. */
 data class SearchHit(val title: String?, val before: String, val match: String, val after: String)
 
 data class DocumentSearchState(
@@ -74,7 +73,6 @@ const val MAX_SEARCH_RESULTS = 500
 /** One letter would match thousands of times. */
 const val MIN_SEARCH_CHARS = 2
 
-/** Search field plus results with context. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DocumentSearchSheet(
@@ -184,10 +182,7 @@ private fun snippet(hit: SearchHit, highlight: SpanStyle): AnnotatedString = bui
     if (after.length >= SNIPPET_AFTER - 1) append("…")
 }
 
-/**
- * Move between results without going back to the list: "3 of 27", previous, next, and close
- * (clears the search highlight).
- */
+/** Prev/next through results without going back to the list. Close clears the highlight. */
 @Composable
 fun SearchResultsPill(
     index: Int,

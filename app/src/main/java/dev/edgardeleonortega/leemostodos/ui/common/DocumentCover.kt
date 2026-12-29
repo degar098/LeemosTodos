@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import dev.edgardeleonortega.leemostodos.LeemosTodosApp
 import dev.edgardeleonortega.leemostodos.domain.model.DocumentFormat
 
-/** Shows the format icon on a neutral background while loading, or when there's no cover (TXT). */
+/** Format icon while loading, or when there's no cover (TXT). */
 @Composable
 fun DocumentCover(
     uri: Uri,

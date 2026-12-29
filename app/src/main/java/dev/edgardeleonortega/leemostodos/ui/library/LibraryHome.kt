@@ -73,13 +73,8 @@ fun LibraryCategory.label(): String = tr(
     },
 )
 
-/** The name the user gave to "Other", or the category's own. */
 fun LibraryFolder.categoryLabel(): String = customLabel ?: category.label()
 
-/**
- * Library home: "Continue reading" from every folder, then a card per folder and one to add
- * another.
- */
 @Composable
 internal fun LibraryHome(
     cards: List<FolderCard>,
@@ -200,10 +195,7 @@ private fun AddFolderCard(onClick: () -> Unit) {
     }
 }
 
-/**
- * Category of a folder being added, or of one being edited (then [onRemove] is offered too).
- * "Other" asks for a name.
- */
+/** Used for adding and editing (onRemove only when editing). "Other" asks for a name. */
 @Composable
 internal fun CategoryDialog(
     title: String,
@@ -286,7 +278,7 @@ internal fun RemoveFolderDialog(folder: LibraryFolder, onConfirm: () -> Unit, on
     )
 }
 
-/** The picked folder can't be kept: its app (usually a cloud one) only lends it for a moment. */
+/** Usually a cloud app that only lends the folder for a moment. */
 @Composable
 internal fun FolderAddFailedDialog(onDismiss: () -> Unit) {
     AlertDialog(
@@ -298,7 +290,6 @@ internal fun FolderAddFailedDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** Library folder Android stopped giving access to, or that isn't there anymore. */
 internal fun LibraryProblem.messageRes(): Pair<Int, Int> = when (this) {
     LibraryProblem.NO_FOLDER -> R.string.library_no_folder_title to R.string.library_no_folder_body
     LibraryProblem.NO_ACCESS -> R.string.library_no_access_title to R.string.library_no_access_body

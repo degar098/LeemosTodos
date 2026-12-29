@@ -62,8 +62,7 @@ object FormatDetector {
                 val name = entry.name.lowercase()
                 when {
                     name == "mimetype" -> {
-                        // "mimetype" is ~20 bytes; never read more, whatever the entry header
-                        // claims.
+                        // "mimetype" is ~20 bytes, never read more whatever the header claims.
                         val head = ByteArray(64)
                         var n = 0
                         while (n < head.size) {

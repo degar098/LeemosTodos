@@ -9,7 +9,6 @@ import java.nio.CharBuffer
 import java.nio.charset.Charset
 import java.nio.charset.CodingErrorAction
 
-/** Text split into small blocks, ready to display. */
 data class TextContent(
     val blocks: List<String>,
     val truncated: Boolean,

@@ -408,9 +408,8 @@ class PptxPresentation private constructor(private val pkg: OoxmlPackage) : Clos
     }
 
     /**
-     * Besides the data, PowerPoint stores a pre-rendered drawing (ppt/diagrams/drawingN.xml) made
-     * of
-     * plain shapes. We draw that.
+     * PowerPoint also stores a pre-rendered drawing of the SmartArt (ppt/diagrams/drawingN.xml)
+     * made of plain shapes. We just draw that.
      */
     private fun readSmartArt(relIds: XNode, place: Placement, ctx: Context, owner: Part, t: Transform, out: MutableList<SlideElement>) {
         val dataPath = relIds.attr("r:dm")?.let { owner.rels[it] }?.target
@@ -735,9 +734,7 @@ class PptxPresentation private constructor(private val pkg: OoxmlPackage) : Clos
         )
     }
 
-    /**
-     * Cached values of a reference (strCache, numCache, multiLvlStrCache or literals), by index.
-     */
+    /** Cached values of a ref (strCache, numCache, multiLvlStrCache or literals), by index. */
     private fun cachedValues(ref: XNode?): List<String?> {
         ref ?: return emptyList()
         val cache = ref.find("strCache") ?: ref.find("numCache") ?: ref.find("multiLvlStrCache")?.child("lvl")
@@ -780,10 +777,7 @@ class PptxPresentation private constructor(private val pkg: OoxmlPackage) : Clos
         return null
     }
 
-    /**
-     * Theme fill by index (fillRef/bgRef): 1-999 regular fills, 1001+ background fills. phClr =
-     * [ph].
-     */
+    /** Theme fill by index (fillRef/bgRef): 1-999 regular, 1001+ background. phClr = [ph]. */
     private fun themeFill(idx: Int, ph: Int?, ctx: Context): FillSpec? {
         if (idx <= 0) return null
         val list = if (idx >= 1001) ctx.theme.bgFillStyles else ctx.theme.fillStyles

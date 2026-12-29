@@ -36,7 +36,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-/** Plain text reader. The saved position is the index of the first visible block. */
+/** Saved position is the index of the first visible block. */
 @OptIn(FlowPreview::class)
 @Composable
 fun TxtReader(
@@ -45,7 +45,6 @@ fun TxtReader(
     initialPosition: String?,
     onPositionChanged: (progress: Float, position: String) -> Unit,
     modifier: Modifier = Modifier,
-    /** Search match to highlight. */
     highlight: TextMatch? = null,
     /** Block to jump to (a search result); [onJumpHandled] acknowledges it. */
     jumpTo: Int? = null,

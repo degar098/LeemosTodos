@@ -87,10 +87,8 @@ private val CELL_PADDING = 6.dp
 private const val DP_PER_CHAR = 7.5f
 
 /**
- * Spreadsheet viewer: frozen column letters and row numbers, two-way scrolling, sheet tabs
- * and zoom. Tapping a cell shows its full content.
- *
- * Saved position: "sheet:row".
+ * Frozen column letters and row numbers, two-way scroll, sheet tabs, zoom. Tap a cell to see its
+ * full content. Saved position is "sheet:row".
  */
 @OptIn(FlowPreview::class)
 @Composable
@@ -118,9 +116,8 @@ fun SheetReader(
             }
             loaded[sheetIndex] = result
         }
-        // Keep only the current and previous sheet: workbooks with many big sheets ran out of
-        // memory
-        // when flipping through them.
+        // Only keep the current and previous sheet, workbooks with lots of big sheets ran out of
+        // memory when flipping through them.
         recent.remove(sheetIndex)
         recent.addLast(sheetIndex)
         while (recent.size > 2) loaded.remove(recent.removeFirst())

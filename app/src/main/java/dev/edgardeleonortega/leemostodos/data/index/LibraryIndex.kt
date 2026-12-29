@@ -25,11 +25,8 @@ sealed interface IndexStatus {
 }
 
 /**
- * Index of every document under the library folders, subfolders included.
- *
- * Walking a folder through SAF is slow, so it runs in the background and lands in Room, one
- * folder after another. Searches hit Room and return instantly, and results update live while
- * indexing.
+ * Every document under the library folders. Walking SAF is slow, so it runs in the background into
+ * Room and search just queries Room (results update live while it scans).
  */
 class LibraryIndex(
     private val dao: IndexedFileDao,
@@ -43,12 +40,11 @@ class LibraryIndex(
     @Volatile private var job: Job? = null
     @Volatile private var runningTrees: List<Uri> = emptyList()
 
-    /** When each folder finished its last scan. */
     private val finishedAt = java.util.concurrent.ConcurrentHashMap<Uri, Long>()
 
     /**
-     * Scans [treeUris] (the whole library) and forgets folders not in it. Without [force],
-     * folders scanned recently are skipped (avoids rescanning every time the app resumes).
+     * Scans the whole library and forgets folders that aren't in it anymore. Without [force],
+     * recently scanned folders are skipped so resuming the app doesn't rescan everything.
      */
     fun requestReindex(treeUris: List<Uri>, force: Boolean = false) {
         if (job?.isActive == true) {
@@ -72,14 +68,12 @@ class LibraryIndex(
         }
     }
 
-    /** Documents per folder, by tree URI. */
     fun observeCounts(): Flow<Map<String, Int>> =
         dao.observeCounts().map { rows -> rows.associate { it.treeUri to it.count } }
 
     /**
-     * Matches file and folder names. Every word must appear, in any order, ignoring case and
-     * accents:
-     * "camara harry" finds "Harry Potter y la Cámara", "berserk 12" finds "Berserk/Vol 12.cbr".
+     * Every word has to show up somewhere, any order, ignoring case and accents. "camara harry"
+     * finds "Harry Potter y la Cámara", "berserk 12" finds "Berserk/Vol 12.cbr".
      */
     fun search(treeUris: List<Uri>, query: String, formats: Set<DocumentFormat>): Flow<List<IndexedFile>> {
         val words = TextNormalizer.words(query)
@@ -99,7 +93,7 @@ class LibraryIndex(
         }
     }
 
-    /** Documents found in [treeUri], or null if the scan failed. */
+    /** null if the scan failed. */
     private suspend fun reindex(treeUri: Uri, foundBefore: Int): Int? {
         val treeKey = treeUri.toString()
         val scanId = System.currentTimeMillis()

@@ -13,8 +13,8 @@ import java.io.IOException
 import java.io.InputStream
 
 /**
- * Modern Office file (DOCX, XLSX, PPTX): a zip of XML parts linked by relationships
- * (.rels files in _rels folders). Read-only; each format interprets its own parts.
+ * DOCX/XLSX/PPTX: a zip of XML parts linked by .rels files. Read-only, each format handles its own
+ * parts.
  */
 class OoxmlPackage private constructor(private val zip: ChannelZip) : Closeable {
 
@@ -78,7 +78,7 @@ class OoxmlPackage private constructor(private val zip: ChannelZip) : Closeable 
     }
 
     companion object {
-        /** A local file: a cached copy of a document that can't be read in place. */
+        /** Cached copy, for documents that can't be read in place. */
         fun open(file: File): OoxmlPackage {
             if (isCompoundFile(runCatching { file.inputStream() }.getOrNull())) throw protectedOrOld()
             val zip = try {
@@ -90,8 +90,8 @@ class OoxmlPackage private constructor(private val zip: ChannelZip) : Closeable 
         }
 
         /**
-         * Straight from the descriptor Android hands out, without copying. Null when it can't
-         * seek (a pipe from a cloud or chat app): copy the file and use [open] (File) then.
+         * Straight from the fd, no copy. Null if it can't seek (a pipe from a cloud/chat app), then
+         * copy it and use open(File).
          */
         fun open(resolver: ContentResolver, uri: Uri): OoxmlPackage? {
             if (isCompoundFile(runCatching { resolver.openInputStream(uri) }.getOrNull())) throw protectedOrOld()

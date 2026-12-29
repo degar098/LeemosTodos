@@ -24,10 +24,9 @@ import dev.edgardeleonortega.leemostodos.ui.theme.LeemosTodosTheme
 
 class MainActivity : ComponentActivity() {
 
-    /** File received through "Open with" that hasn't been shown yet. */
+    /** From "Open with", not shown yet. */
     private var incomingUri by mutableStateOf<Uri?>(null)
 
-    /** Launch animation still playing. */
     private var showIntro by mutableStateOf(false)
 
     override fun attachBaseContext(newBase: Context) {
@@ -35,19 +34,16 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // The system launch screen is only the app's background color (no white flash), and the
-        // animated icon takes over from the first frame.
+        // Launch screen is just the background color, the animated icon takes over right away.
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) handleIntent(intent)
-        // Only on a fresh start from the launcher icon: a file opened from another app or from the
-        // widget goes straight in.
+        // Only when launched from the icon. Files from other apps or the widget skip it.
         showIntro = savedInstanceState == null && intent?.action == Intent.ACTION_MAIN
 
         setContent {
             LeemosTodosTheme {
-                // The library loads underneath while the animation plays.
                 Box {
                     AppNavHost(
                         incomingUri = incomingUri,
@@ -75,8 +71,7 @@ class MainActivity : ComponentActivity() {
             incomingUri = it
             return
         }
-        // From the home screen widget. The activity is exported, so any app could send this:
-        // only documents already in the recents open, never an arbitrary path.
+        // Exported activity, so anyone can send this. Only open things already in recents.
         val recent = intent?.takeIf { it.action == ACTION_OPEN_RECENT }?.getStringExtra(EXTRA_RECENT_URI) ?: return
         lifecycleScope.launch {
             if ((application as LeemosTodosApp).container.documentRepository.isRecent(recent)) {
@@ -91,7 +86,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// Content URIs only: an explicit intent skips the manifest's filter, and a file:// URI could point
-// into this app's private folder.
+// content:// only. An explicit intent skips the manifest filter and file:// could point at our
+// private files.
 private fun Intent?.viewUri(): Uri? =
     this?.takeIf { it.action == Intent.ACTION_VIEW }?.data?.takeIf { it.scheme == ContentResolver.SCHEME_CONTENT }

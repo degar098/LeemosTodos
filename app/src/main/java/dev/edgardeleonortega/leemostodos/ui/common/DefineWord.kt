@@ -10,11 +10,10 @@ import dev.edgardeleonortega.leemostodos.R
 import dev.edgardeleonortega.leemostodos.i18n.tr
 
 /**
- * Hands a word to the dictionary or translation apps on the phone (the same "process text" action
- * the system selection menu uses), so LeemosTodos itself never needs the internet.
- *
- * One app opens directly; several show a chooser. With none, a message says what to install.
- * The manifest declares a <queries> entry for this action, or Android 11+ would hide the apps.
+ * Sends the word to whatever dictionary/translation apps are installed (same "process text" action
+ * as the selection menu), so the app itself never needs internet. One app opens directly, several
+ * get a chooser, none shows a message. Needs the <queries> entry in the manifest or Android 11+
+ * hides them.
  */
 fun defineWord(context: Context, word: String) {
     val text = word.trim().takeIf { it.isNotEmpty() } ?: return

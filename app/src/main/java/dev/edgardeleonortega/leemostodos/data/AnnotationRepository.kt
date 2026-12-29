@@ -9,15 +9,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/**
- * Writes run in the app scope so a highlight made right before closing the reader still gets saved.
- */
+/** App scope so a highlight made right before closing the reader still gets saved. */
 class AnnotationRepository(private val dao: AnnotationDao, private val scope: CoroutineScope) {
 
     fun observe(documentUri: String): Flow<List<Annotation>> =
         dao.observe(documentUri).map { list -> list.map { it.toDomain() } }
 
-    /** [onSaved] gets the new id, e.g. to open its note right away. */
+    /** [onSaved] gets the new id (to open its note). */
     fun add(annotation: Annotation, onSaved: (Long) -> Unit = {}) {
         scope.launch { onSaved(dao.insert(annotation.copy(id = 0).toEntity())) }
     }

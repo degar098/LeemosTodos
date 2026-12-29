@@ -11,11 +11,10 @@ import dev.edgardeleonortega.leemostodos.i18n.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** A subfolder or supported document inside the library folder. */
 data class FolderEntry(
     /** Key for reading progress and recents. */
     val uri: Uri,
-    /** Android's ID for it; for subfolders this is what goes to [FolderBrowser.list]. */
+    /** for folders this is what list() takes */
     val documentId: String,
     val name: String,
     val isDirectory: Boolean,
@@ -25,11 +24,8 @@ data class FolderEntry(
 )
 
 /**
- * Lists the library folder through Android (the folder the user chose in the system picker).
- * The app has no storage permission: this access covers that folder and everything inside it,
- * nothing else.
- *
- * [folder] is always the tree URI of the library root.
+ * Lists library folders through SAF. No storage permission, so the access only covers what the user
+ * picked and what's inside. [folder] is always the tree URI of the library root.
  */
 class FolderBrowser(context: Context) {
 
@@ -46,7 +42,6 @@ class FolderBrowser(context: Context) {
         }.getOrNull()?.takeIf { it.isNotBlank() } ?: tr(R.string.my_folder)
     }
 
-    /** Whether the folder still exists and can be read. */
     suspend fun isReachable(folder: Uri): Boolean = withContext(Dispatchers.IO) {
         val root = DocumentsContract.buildDocumentUriUsingTree(folder, rootDocumentId(folder))
         runCatching {

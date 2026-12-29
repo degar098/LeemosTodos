@@ -5,16 +5,13 @@ import me.zhanghai.android.libarchive.Archive
 import java.io.File
 
 /**
- * Reads the current libarchive entry's data.
- *
- * Always through archive_read_data_into_fd, never Archive.readData: with some solid RAR5 archives
- * (seen with a 170 MB CBR that WinRAR tests clean) archive_read_data fails partway with
- * "Unsupported block header size", in every libarchive up to master, while the block-based reader
- * that archive_read_data_into_fd uses extracts the same archive byte for byte.
+ * Always archive_read_data_into_fd, never Archive.readData. With some solid RAR5 files (a 170 MB
+ * CBR that tests fine in WinRAR) readData dies halfway with "Unsupported block header size", on
+ * every libarchive version I tried. The into_fd path extracts the same file fine.
  */
 object ArchiveData {
 
-    /** Writes the current entry to [file], replacing it. Deletes it if reading fails. */
+    /** Deletes [file] if reading fails. */
     fun writeTo(archive: Long, file: File) {
         try {
             ParcelFileDescriptor.open(
@@ -27,7 +24,6 @@ object ArchiveData {
         }
     }
 
-    /** The current entry's bytes, staged in a temporary file inside [scratchDir]. */
     fun readBytes(archive: Long, scratchDir: File): ByteArray {
         val temp = File.createTempFile("entry", null, scratchDir)
         try {

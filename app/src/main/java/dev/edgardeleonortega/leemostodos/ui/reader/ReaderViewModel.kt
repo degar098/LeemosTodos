@@ -44,10 +44,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import dev.edgardeleonortega.leemostodos.data.comic.NextVolume
 
-/** What each reader needs to draw itself. */
 sealed interface ReaderContent {
     data class Text(val content: TextContent) : ReaderContent
-    /** PDFs, comics and PPTX slides: anything shown as page images. */
     data class Pages(val source: PageSource) : ReaderContent
     data class Sheet(val workbook: XlsxWorkbook) : ReaderContent
     /** EPUB, FB2 and DOCX open in their own Readium activity. */
@@ -70,7 +68,7 @@ class ReaderViewModel(
 
     private val uri: Uri = Uri.parse(checkNotNull(savedStateHandle.get<String>(Routes.ARG_URI)))
 
-    /** Library category of the document; manga opens right to left, articles scroll... */
+    /** manga opens right to left, articles scroll, etc. */
     val category: LibraryCategory? = folders.categoryOf(uri)
 
     private val _uiState = MutableStateFlow<ReaderUiState>(ReaderUiState.Loading)
@@ -83,14 +81,12 @@ class ReaderViewModel(
     var lastPosition: String? = null
         private set
 
-    /** In page order. */
     val bookmarks: StateFlow<List<Annotation>> = annotationRepository.observe(uri.toString())
         .map { list -> list.filter { it.kind == AnnotationKind.BOOKMARK } }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     private val currentPage = MutableStateFlow(0)
 
-    /** Bookmark on the visible page, if any. */
     val currentBookmark: StateFlow<Annotation?> = combine(bookmarks, currentPage) { list, page ->
         list.firstOrNull { it.position == page.toString() }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -99,7 +95,6 @@ class ReaderViewModel(
 
     private val _nextVolume = MutableStateFlow<NextVolume.Next?>(null)
 
-    /** Next PDF or comic in the same folder, offered on the last page. */
     val nextVolume: StateFlow<NextVolume.Next?> = _nextVolume.asStateFlow()
 
     private fun findNextVolume(document: Document) {
@@ -110,8 +105,8 @@ class ReaderViewModel(
     }
 
     /**
-     * Toggles a bookmark on the visible page (PDF, comics, slides) or, in TXT, on the paragraph at
-     * the top of the screen, labeled with the start of its text.
+     * PDF/comics/slides: the visible page. TXT: the paragraph at the top, labeled with its first
+     * words.
      */
     fun toggleBookmark(pageCount: Int) {
         currentBookmark.value?.let { annotationRepository.delete(it.id); return }
@@ -130,7 +125,6 @@ class ReaderViewModel(
         )
     }
 
-    /** First non-blank text from [index], truncated. */
     private fun textLabel(blocks: List<String>, index: Int): String {
         val text = (index until minOf(blocks.size, index + 20)).asSequence()
             .map { blocks[it].trim() }
@@ -150,7 +144,6 @@ class ReaderViewModel(
     private var matches: List<TextMatch> = emptyList()
     private var searchJob: Job? = null
 
-    /** The selected match, to highlight it in the text. */
     val activeMatch: StateFlow<TextMatch?> = _search.map { matches.getOrNull(it.active) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
@@ -240,8 +233,8 @@ class ReaderViewModel(
         when (val content = ready.content) {
             is ReaderContent.Pages -> {
                 content.source.close()
-                // A comic closed on its last page (finished, or left for the next volume): its
-                // extracted pages go now instead of waiting for the cache limit.
+                // Finished (or left for the next volume): drop its extracted pages now instead of
+                // waiting for the cache limit.
                 val format = ready.document.format
                 val lastPage = content.source.pageCount - 1
                 if ((format == DocumentFormat.CBR || format == DocumentFormat.CBZ) && lastPage >= 0 && currentPage.value >= lastPage) {

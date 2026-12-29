@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** App settings in SharedPreferences, to avoid another dependency. */
+/** Plain SharedPreferences, didn't want another dependency. */
 class SettingsStore(context: Context) {
 
     private val prefs = context.applicationContext
@@ -22,7 +22,6 @@ class SettingsStore(context: Context) {
 
     private val _libraryFolders = MutableStateFlow(loadLibraryFolders())
 
-    /** Library folders in the order they were added, each chosen in Android's folder picker. */
     val libraryFolders: StateFlow<List<LibraryFolder>> = _libraryFolders.asStateFlow()
 
     fun setLibraryFolders(folders: List<LibraryFolder>) {
@@ -44,7 +43,7 @@ class SettingsStore(context: Context) {
         _libraryFolders.value = folders
     }
 
-    /** The previous version had a single folder; it becomes the first one, with no category yet. */
+    /** Old versions had a single folder, it becomes the first one (no category yet). */
     private fun loadLibraryFolders(): List<LibraryFolder> {
         val saved = prefs.getString(KEY_LIBRARY_FOLDERS, null)
         if (saved == null) {
@@ -68,8 +67,8 @@ class SettingsStore(context: Context) {
     private val _categoryLayouts = MutableStateFlow(loadCategoryLayouts())
 
     /**
-     * How files of each category open: its default, or what the user last chose in the reader
-     * for a file of that category. Categories without a layout follow the general settings.
+     * Default layout per category, or whatever the user last picked in the reader for that
+     * category. Categories without one use the general settings.
      */
     val categoryLayouts: StateFlow<Map<LibraryCategory, PageLayout>> = _categoryLayouts.asStateFlow()
 
@@ -91,8 +90,8 @@ class SettingsStore(context: Context) {
         }.toMap()
 
     /**
-     * Library path from versions that read storage directly. Only used to open the folder
-     * picker there, and gone once a folder is picked.
+     * Library path from the versions that read storage directly. Only used to open the picker
+     * there, cleared once a folder is picked.
      */
     val legacyLibraryPath: String?
         get() = prefs.getString(KEY_LEGACY_LIBRARY_PATH, null)
@@ -181,7 +180,6 @@ class SettingsStore(context: Context) {
 
     private val _widgetContent = MutableStateFlow(WidgetContent.fromKey(prefs.getString(KEY_WIDGET_CONTENT, null)))
 
-    /** Privacy level of the home screen widget. */
     val widgetContent: StateFlow<WidgetContent> = _widgetContent.asStateFlow()
 
     fun setWidgetContent(value: WidgetContent) {

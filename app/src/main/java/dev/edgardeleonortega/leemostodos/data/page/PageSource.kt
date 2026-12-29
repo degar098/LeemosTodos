@@ -4,10 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.ui.unit.IntSize
 import java.io.Closeable
 
-/**
- * A document read as a sequence of page images: PDF, CBR/CBZ comics and PPTX slides.
- * PagedReader only knows this interface.
- */
+/** Anything read as page images (PDF, CBR/CBZ, PPTX). PagedReader only knows this. */
 interface PageSource : Closeable {
 
     /** Original size, used for the aspect ratio. */
@@ -16,9 +13,8 @@ interface PageSource : Closeable {
     val pageCount: Int get() = pageSizes.size
 
     /**
-     * Page [index] at roughly [widthPx] wide, or null on failure.
-     * [cache] = false skips the document cache (thumbnails and zoomed renders, which the viewer
-     * caches itself or are too big).
+     * Page [index] at about [widthPx] wide, null on failure. cache = false skips the document cache
+     * (thumbnails and zoomed renders: the viewer caches those itself, or they're too big).
      */
     suspend fun renderPage(index: Int, widthPx: Int, cache: Boolean = true): Bitmap?
 }

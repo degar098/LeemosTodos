@@ -33,10 +33,9 @@ import kotlinx.coroutines.launch
 /** One breadcrumb level: root › Novels › Fantasy. */
 data class FolderLevel(val documentId: String, val name: String)
 
-/** A card on the library home. [count] is null until the folder has been indexed. */
+/** [count] is null until indexed. */
 data class FolderCard(val folder: LibraryFolder, val problem: LibraryProblem?, val count: Int?)
 
-/** What's shown inside a library folder. */
 data class FolderUiState(
     val folder: LibraryFolder? = null,
     val folderUri: Uri? = null,
@@ -73,7 +72,6 @@ class LibraryViewModel(
     /** Bumped on resume so a revoked permission shows on its card. */
     private val accessCheck = MutableStateFlow(0)
 
-    /** Library home: one card per folder, in the order they were added. */
     val cards: StateFlow<List<FolderCard>?> =
         combine(folders.folders, index.observeCounts(), accessCheck) { list, counts, _ ->
             list.map { FolderCard(it, folders.problem(it), counts[it.treeUri]) }
@@ -81,13 +79,10 @@ class LibraryViewModel(
 
     private val _folder = MutableStateFlow(FolderUiState())
 
-    /** The folder being browsed; its [FolderUiState.folder] is null on the library home. */
+    /** folder == null means we're on the home. */
     val folder: StateFlow<FolderUiState> = _folder.asStateFlow()
 
-    /**
-     * "Continue reading": unfinished recent documents. Every folder on the home, only that
-     * folder's inside it.
-     */
+    /** Unfinished recents. All of them on the home, only that folder's inside one. */
     val continueReading: StateFlow<List<Document>> = combine(documents, _folder) { list, state ->
         val open = state.folder
         list.orEmpty()
@@ -96,14 +91,11 @@ class LibraryViewModel(
             .take(6)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** A folder picked in Android's picker, waiting for its category. */
+    /** Picked in the system picker, waiting for its category. */
     private val _pendingFolder = MutableStateFlow<Uri?>(null)
     val pendingFolder: StateFlow<Uri?> = _pendingFolder.asStateFlow()
 
-    /**
-     * Android didn't let the app keep access to a folder just picked: usually a cloud app that
-     * only lends its folders for a moment.
-     */
+    /** Usually a cloud app that only lends the folder for a moment. */
     private val _addFailed = MutableStateFlow(false)
     val addFailed: StateFlow<Boolean> = _addFailed.asStateFlow()
 
@@ -130,15 +122,13 @@ class LibraryViewModel(
         }
     }
 
-    /** Where Android's folder picker opens to add a folder: the old library, to pick it again. */
+    /** Opens at the old library so re-picking it is easy. */
     fun pickerStart(): Uri? = folders.pickerStart()
 
     fun pickerStart(folder: LibraryFolder): Uri? = folders.pickerStart(folder)
 
-    /** Name of the library folder from before, when it has to be picked again. */
     fun legacyFolderName(): String? = folders.legacyFolderName()
 
-    /** The user picked a folder to add; the category dialog shows next. */
     fun onFolderPicked(tree: Uri) {
         _pendingFolder.value = tree
     }
@@ -161,7 +151,6 @@ class LibraryViewModel(
 
     fun removeFolder(folder: LibraryFolder) = folders.removeFolder(folder.treeUri)
 
-    /** A folder that lost access or moved, picked again. */
     fun replaceFolder(folder: LibraryFolder, tree: Uri) {
         viewModelScope.launch {
             runCatching { folders.replaceFolder(folder.treeUri, tree) }
@@ -170,7 +159,6 @@ class LibraryViewModel(
         }
     }
 
-    /** From a card on the home. */
     fun openLibraryFolder(folder: LibraryFolder) {
         setupJob?.cancel()
         loadJob?.cancel()
@@ -193,7 +181,6 @@ class LibraryViewModel(
         }
     }
 
-    /** Back to the library home. */
     fun closeFolder() {
         setupJob?.cancel()
         loadJob?.cancel()
@@ -206,7 +193,7 @@ class LibraryViewModel(
         load()
     }
 
-    /** Up one folder, or back to the home from a folder's root. false if already on the home. */
+    /** false if already on the home. */
     fun goUp(): Boolean {
         val state = _folder.value
         when {
@@ -220,7 +207,6 @@ class LibraryViewModel(
         return true
     }
 
-    /** Jumps to a breadcrumb level. */
     fun goTo(levelIndex: Int) {
         val path = _folder.value.path
         if (levelIndex !in path.indices || levelIndex == path.lastIndex) return
@@ -228,10 +214,7 @@ class LibraryViewModel(
         load()
     }
 
-    /**
-     * Reloads what's visible and refreshes the search index.
-     * [force] = true when the user taps refresh, false on resume.
-     */
+    /** force = true when the user taps refresh, false on resume. */
     fun refresh(force: Boolean) {
         accessCheck.update { it + 1 }
         val state = _folder.value

@@ -49,17 +49,15 @@ private const val FADE_OUT_MS = 1_300f
 /** Icon pixels each object falls from. */
 private const val DROP_PIXELS = 9
 
-// The layers are 108 units wide with the 36 x 36 pixel grid in the middle 72 (2 units a pixel),
-// like any adaptive icon. Shown like the Android 12 launch screen: 288 dp, cropped to a 192 dp
-// circle.
+// Layers are 108 units wide with the 36x36 grid in the middle 72 (2 units per pixel), like any
+// adaptive icon. Shown like the Android 12 launch screen: 288 dp cropped to a 192 dp circle.
 private val LAYER_SIZE = 288.dp
 private val CIRCLE_SIZE = 192.dp
 private const val UNITS_PER_ICON_PIXEL = 2f / 108f
 
 /**
- * The launch screen: the format stack builds itself one object at a time (book, comic, manga,
- * PDF, slide), the stars blink in and the screen fades into the app. Moves in whole icon pixels,
- * to match the pixel art. Calls [onFinished] at the end; touches are blocked until then.
+ * The format stack builds itself one object at a time, the stars blink in and it fades into the
+ * app. Moves in whole icon pixels to match the pixel art. Touches are blocked until [onFinished].
  */
 @Composable
 fun StartupAnimation(onFinished: () -> Unit) {
@@ -125,8 +123,8 @@ private fun phase(time: Float, start: Float, length: Float): Float =
     ((time - start) / length).coerceIn(0f, 1f)
 
 /**
- * Height above its resting place, in whole icon pixels: falls faster and faster, lands, hops one
- * pixel and settles.
+ * Height above where it lands, in whole icon pixels: falls faster and faster, lands, hops one pixel
+ * and settles.
  */
 private fun dropPixels(p: Float): Float {
     val height = when {

@@ -4,8 +4,8 @@ import android.graphics.Bitmap
 import android.os.Build
 
 /**
- * Moves page bitmaps to GPU memory (hardware config) so they don't count toward the app's
- * heap limit, which is what triggers OOM crashes. Left as is if the device can't.
+ * Hardware bitmaps live in GPU memory, so they don't count toward the heap limit (which is what
+ * causes the OOMs). Left as is if the device can't.
  */
 fun Bitmap.toDisplayBitmap(): Bitmap {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || config == Bitmap.Config.HARDWARE) return this

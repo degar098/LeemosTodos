@@ -11,12 +11,11 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.util.zip.ZipFile
 
-/** Cached EPUB copies for Readium, and the path resolver the cover extractor uses. */
 object EpubFiles {
     private const val CACHE_DIR = "epub"
     private const val MAX_CACHED_BOOKS = 3
 
-    /** Readium needs a real file, not a content:// URI: a cached copy, reused if present. Rejects DRM. */
+    /** Readium needs a real file, so copy it (reused if present). Rejects DRM. */
     suspend fun cachedCopy(context: Context, uri: Uri, sizeBytes: Long): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, CACHE_DIR).apply { mkdirs() }
         val key = MessageDigest.getInstance("SHA-1")
@@ -33,7 +32,6 @@ object EpubFiles {
         }
         file.setLastModified(System.currentTimeMillis())
 
-        // Keep only the most recent books.
         dir.listFiles { f -> f.name.endsWith(".epub") }
             ?.sortedByDescending { it.lastModified() }
             ?.drop(MAX_CACHED_BOOKS)

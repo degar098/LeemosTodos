@@ -24,7 +24,7 @@ interface AnnotationDao {
     @Query("SELECT DISTINCT documentUri FROM annotations")
     suspend fun documentUris(): List<String>
 
-    /** The document is now reached through another URI (see LegacyMigration). */
+    /** Document reached through another URI now (LegacyMigration). */
     @Query("UPDATE annotations SET documentUri = :newUri WHERE documentUri = :oldUri")
     suspend fun moveDocument(oldUri: String, newUri: String)
 }

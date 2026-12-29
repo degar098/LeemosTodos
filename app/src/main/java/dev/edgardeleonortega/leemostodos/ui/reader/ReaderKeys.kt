@@ -7,8 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 
 /**
- * Volume keys turn pages. The open reader registers a handler, and the activity forwards keys
- * only when the setting is on; elsewhere (or with it off) they change the volume as usual.
+ * Volume keys turn pages. The open reader registers a handler and the activity only forwards keys
+ * when the setting is on, otherwise they change the volume as usual.
  */
 object ReaderKeys {
     @Volatile

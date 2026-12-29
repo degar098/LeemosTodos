@@ -64,7 +64,6 @@ import org.readium.r2.shared.util.toUri
 
 enum class SelectionAction { HIGHLIGHT, NOTE, DEFINE, SAVE_WORD, COPY, SHARE, REMOVE }
 
-/** Request from the text selection menu. */
 data class HighlightRequest(val action: SelectionAction)
 
 private const val HIGHLIGHT_PREFIX = "hl-"
@@ -93,10 +92,7 @@ sealed interface BookReaderState {
     data class Error(val message: String) : BookReaderState
 }
 
-/**
- * Opens the book with Readium and saves progress. Survives rotation, so it also holds the
- * Readium fragment factory.
- */
+/** Survives rotation, so it also holds the Readium fragment factory. */
 class BookReaderViewModel(
     private val uri: Uri,
     private val container: AppContainer,
@@ -110,10 +106,9 @@ class BookReaderViewModel(
     private val _state = MutableStateFlow<BookReaderState>(BookReaderState.Loading)
     val state: StateFlow<BookReaderState> = _state.asStateFlow()
 
-    /** Library category of the book, which may choose between pages and scrolling. */
     private val category = container.libraryFolderRepository.categoryOf(uri)
 
-    /** The general reader settings, with the category's page mode when it has one. */
+    /** Global reader prefs, with the category's page mode on top when it has one. */
     val prefs: StateFlow<ReaderPrefs> =
         combine(container.settings.readerPrefs, container.settings.categoryLayouts) { p, l -> withCategory(p, l) }
             .stateIn(
@@ -137,8 +132,8 @@ class BookReaderViewModel(
     val pageInfo: StateFlow<PageInfo?> = _pageInfo.asStateFlow()
 
     /**
-     * Android uses it both to create the fragment and to restore it after rotation. Null until the
-     * book loads.
+     * Android uses it to create the fragment and to restore it after rotation. Null until the book
+     * loads.
      */
     var navigatorFragmentFactory: FragmentFactory? = null
         private set
@@ -147,7 +142,6 @@ class BookReaderViewModel(
 
     private val annotationsRepo = container.annotationRepository
 
-    /** In reading order. */
     val annotations: StateFlow<List<Annotation>> = annotationsRepo.observe(uri.toString())
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
@@ -156,7 +150,6 @@ class BookReaderViewModel(
         list.firstOrNull { it.kind == AnnotationKind.BOOKMARK && sameSpot(it, loc, page) }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /** As Readium decorations, drawn over the text. */
     val decorations: StateFlow<List<Decoration>> = annotations.map { list ->
         list.filter { it.kind == AnnotationKind.HIGHLIGHT }.mapNotNull { a ->
             val loc = runCatching { Locator.fromJSON(JSONObject(a.position)) }.getOrNull() ?: return@mapNotNull null
@@ -173,8 +166,8 @@ class BookReaderViewModel(
     val highlightRequests: SharedFlow<HighlightRequest> = _highlightRequests.asSharedFlow()
 
     /**
-     * Readium's custom callback replaces the system selection menu, so Copy and Share are added
-     * here too.
+     * Readium's callback replaces the system selection menu, so Copy and Share have to be added
+     * here.
      */
     private val selectionCallback = object : ActionMode.Callback {
         override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
@@ -219,7 +212,6 @@ class BookReaderViewModel(
     /** Kept to rebuild the menu; released when it closes. */
     private var actionMode: ActionMode? = null
 
-    /** Highlights overlapping the selection. */
     @Volatile
     private var overlapping: List<Annotation> = emptyList()
 
@@ -291,7 +283,6 @@ class BookReaderViewModel(
         annotationsRepo.add(annotation) { id -> if (openNote) _editing.value = annotation.copy(id = id) }
     }
 
-    /** Short messages for the activity to show (e.g. a word was saved). */
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 2)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
 
@@ -319,7 +310,6 @@ class BookReaderViewModel(
         }
     }
 
-    /** Opens the tapped highlight to change color, note, or delete it. */
     fun onDecorationTapped(decorationId: String): Boolean {
         val id = decorationId.removePrefix(HIGHLIGHT_PREFIX).toLongOrNull() ?: return false
         _editing.value = annotations.value.firstOrNull { it.id == id } ?: return false
@@ -348,15 +338,14 @@ class BookReaderViewModel(
     private var searchLocators: List<Locator> = emptyList()
     private var searchJob: Job? = null
 
-    /** Marks the selected result on the text. */
     val searchDecorations: StateFlow<List<Decoration>> = _search.map { state ->
         val locator = searchLocators.getOrNull(state.active) ?: return@map emptyList()
         listOf(Decoration(id = "search-active", locator = locator, style = Decoration.Style.Highlight(tint = SEARCH_TINT)))
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     /**
-     * Searches the whole book with Readium's search service (case- and accent-insensitive).
-     * Results stream in while it runs; a new search cancels the previous one.
+     * Whole-book search with Readium's search service (case/accent-insensitive). Results stream in,
+     * a new search cancels the old one.
      */
     @OptIn(ExperimentalReadiumApi::class)
     fun search(query: String) {
@@ -404,7 +393,6 @@ class BookReaderViewModel(
         }
     }
 
-    /** Marks it on the text and returns where to go. */
     fun selectSearchResult(index: Int): Locator? {
         val locator = searchLocators.getOrNull(index) ?: return null
         _search.update { it.copy(active = index) }
@@ -475,7 +463,7 @@ class BookReaderViewModel(
 
     fun toggleUi() = _uiVisible.update { !it }
 
-    /** Switching pages/scroll in a categorized book changes it for the whole category. */
+    /** In a categorized book this changes it for the whole category. */
     fun updatePrefs(transform: (ReaderPrefs) -> ReaderPrefs) {
         val settings = container.settings
         val layout = category?.let { settings.categoryLayouts.value[it] }
@@ -489,7 +477,6 @@ class BookReaderViewModel(
         settings.updateReaderPrefs { transform(it).copy(paged = it.paged) }
     }
 
-    /** Called whenever Readium reports a new position. */
     fun onLocatorChanged(locator: Locator) {
         _locator.value = locator
         if (prefs.value.paged.not()) _pageInfo.value = null
@@ -523,7 +510,6 @@ class BookReaderViewModel(
     }
 }
 
-/** App prefs -> Readium prefs. */
 fun ReaderPrefs.toEpubPreferences(): EpubPreferences = EpubPreferences(
     fontSize = textZoom / 100.0,
     theme = when (theme) {
@@ -543,8 +529,7 @@ fun ReaderPrefs.toEpubPreferences(): EpubPreferences = EpubPreferences(
 )
 
 /**
- * Saved position -> Readium Locator. Also accepts the legacy "chapter:fraction" format so
- * older reading positions still open in the right place.
+ * Also takes the old "chapter:fraction" format so older positions still open in the right place.
  */
 private fun parsePosition(position: String?, publication: Publication): Locator? {
     if (position.isNullOrBlank()) return null

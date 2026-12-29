@@ -13,7 +13,6 @@ import java.io.Closeable
 import java.io.File
 import dev.edgardeleonortega.leemostodos.data.storage.ChannelZip
 
-/** One comic page: an extracted image file, or an image read straight from the CBZ. */
 sealed interface ComicPage {
     fun decode(options: BitmapFactory.Options): Bitmap?
 
@@ -31,11 +30,10 @@ sealed interface ComicPage {
     }
 }
 
-/** Pages decoded with BitmapFactory, downsampled to the requested width. */
+/** Downsampled to the requested width. */
 class ComicDocument private constructor(
     private val pages: List<ComicPage>,
     override val pageSizes: List<IntSize>,
-    /** The open CBZ when pages are read from it directly. */
     private val source: Closeable?,
 ) : PageSource {
 
@@ -73,7 +71,7 @@ class ComicDocument private constructor(
         private const val MAX_BITMAP_PIXELS = 12_000_000
         private val FALLBACK_SIZE = IntSize(1000, 1500) // typical comic ratio
 
-        /** Reads only the bounds, no pixels. [source] is closed with the document. */
+        /** Only reads bounds. [source] gets closed with the document. */
         fun create(pages: List<ComicPage>, source: Closeable? = null): ComicDocument {
             val sizes = pages.map { page ->
                 val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }

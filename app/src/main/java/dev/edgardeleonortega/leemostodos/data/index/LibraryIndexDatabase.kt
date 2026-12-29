@@ -6,10 +6,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 /**
- * Separate database for the folder index.
- *
- * It's only a cache that can be rebuilt by rescanning, so it lives apart from leemostodos.db
- * (recents and reading progress) and schema changes just drop and recreate it.
+ * Separate DB for the index. It's just a cache that can be rebuilt, so it stays out of
+ * leemostodos.db and schema changes simply drop it.
  */
 // v2: normalizedName -> searchText (includes folders). Destructive migration is fine, it's a cache.
 @Database(entities = [IndexedFileEntity::class], version = 2, exportSchema = false)

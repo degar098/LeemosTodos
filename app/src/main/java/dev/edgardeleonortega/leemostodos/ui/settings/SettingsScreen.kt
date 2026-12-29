@@ -265,7 +265,9 @@ private fun FontDialog(current: UiFont, onDismiss: () -> Unit, onSelect: (UiFont
     )
 }
 
-/** The widget sits on the home screen, where anyone can see it: the user picks how much it says. */
+/**
+ * The widget is on the home screen where anyone can see it, so the user picks how much it shows.
+ */
 @Composable
 private fun WidgetContentDialog(current: WidgetContent, onDismiss: () -> Unit, onSelect: (WidgetContent) -> Unit) {
     AlertDialog(

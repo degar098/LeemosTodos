@@ -133,9 +133,9 @@ private val THUMB_MAX_HEIGHT = 170.dp
 private val NIGHT_PAGE = Color(0xFF141414)
 
 /**
- * Night mode: swap light and dark but keep hues (invert, then rotate hue 180°). White paper
- * turns near-black, black text near-white, and a red photo stays red, just lighter. Contrast
- * is pulled back a bit so it doesn't glare.
+ * Night mode: invert, then rotate the hue 180° so colors keep their hue. White paper turns
+ * near-black, a red photo stays red (just lighter). Contrast is pulled back a bit so it doesn't
+ * glare.
  */
 private val NightFilter = ColorFilter.colorMatrix(
     ColorMatrix(
@@ -149,13 +149,9 @@ private val NightFilter = ColorFilter.colorMatrix(
 )
 
 /**
- * Page viewer for PDFs, comics (CBR/CBZ) and slides. Two modes, remembered per format
- * ([scrollKey]), or per library [category] when it has a layout of its own (manga, comics,
- * articles):
- * - Pages: one per screen, swiped sideways (right to left in manga mode).
- * - Scroll: one continuous column (good for text PDFs and webtoons).
- *
- * A tap toggles the UI, pinch or double tap zooms, and the position is the 0-based page number.
+ * Page viewer for PDF, CBR/CBZ and slides. Pages (one per screen, swiped sideways) or scroll (one
+ * continuous column, good for text PDFs and webtoons). The mode is remembered per format, or per
+ * [category] when it has its own layout. Position = 0-based page number.
  */
 @OptIn(FlowPreview::class)
 @Composable
@@ -369,8 +365,8 @@ private fun PagerPages(
 }
 
 /**
- * Pages stacked vertically at screen width. Zoom (pinch or double tap) scales the whole
- * column; while zoomed, one finger also pans sideways.
+ * Pages stacked vertically at screen width. Zoom scales the whole column, and while zoomed one
+ * finger also pans sideways.
  */
 @Composable
 private fun ScrollPages(
@@ -438,9 +434,8 @@ private fun ScrollPages(
             .fillMaxSize()
             .clipToBounds()
             .onSizeChanged { viewport = it }
-            // Pinch and sideways pan run in the Initial pass, ahead of the list: two fingers only
-            // zoom,
-            // one finger still scrolls the list vertically.
+            // Pinch and sideways pan run in the Initial pass, ahead of the list. Two fingers zoom,
+            // one finger still scrolls.
             .pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -495,7 +490,6 @@ private fun pageAtCenter(state: LazyListState): Int {
         ?: state.firstVisibleItemIndex
 }
 
-/** Full width, keeping its aspect ratio. */
 @Composable
 private fun ScrollPage(document: PageSource, index: Int, widthPx: Int, renderFactor: Float, night: Boolean) {
     val pageSize = document.pageSizes.getOrNull(index) ?: IntSize(1, 1)
@@ -532,8 +526,6 @@ private fun ScrollPage(document: PageSource, index: Int, widthPx: Int, renderFac
     }
 }
 
-/** Page number, seek slider (with a thumbnail while dragging) and reading direction. */
-/** Page number (tap to jump), night mode, pages/scroll and reading direction. */
 @Composable
 private fun PageToolbar(
     page: Int,
@@ -608,7 +600,6 @@ private fun ToolbarToggle(icon: ImageVector, label: String, contentPadding: Padd
     }
 }
 
-/** Seek slider, with a thumbnail of the target page while dragging. */
 @Composable
 private fun PageSlider(
     page: Int,
@@ -659,7 +650,6 @@ private fun PageSlider(
     }
 }
 
-/** Floating preview of the page the slider points at. */
 @Composable
 private fun PagePreview(
     night: Boolean,
@@ -715,9 +705,8 @@ private fun PagePreview(
 }
 
 /**
- * A page with its own zoom. Unzoomed, one-finger swipes are left to the pager. Zoomed, one
- * finger pans the page; if it's already at the edge in the swipe direction, the whole gesture
- * goes to the pager (page turn).
+ * Each page has its own zoom. Unzoomed, swipes go to the pager. Zoomed, one finger pans, and if the
+ * page is already at the edge the whole gesture goes to the pager (page turn).
  */
 @Composable
 private fun ZoomablePage(document: PageSource, index: Int, night: Boolean, isCurrent: Boolean, onTap: () -> Unit) {
@@ -809,11 +798,11 @@ private fun ZoomablePage(document: PageSource, index: Int, night: Boolean, isCur
                                 val pan = event.calculatePan()
                                 if (!decided) {
                                     // Consume nothing until past the threshold so the pager can
-                                    // still claim it.
+                                    // still grab it.
                                     accumulated += pan
                                     if (accumulated.getDistance() > touchSlop) {
                                         decided = true
-                                        // Already at the edge in the swipe direction? Then turn the
+                                        // Already at the edge in that direction? Then turn the
                                         // page.
                                         val maxX = ((fitted.width * scale - container.width) / 2f).coerceAtLeast(0f)
                                         val horizontal = abs(accumulated.x) > abs(accumulated.y)
@@ -860,7 +849,6 @@ private fun ZoomablePage(document: PageSource, index: Int, night: Boolean, isCur
     }
 }
 
-/** Fits the page inside the container without distortion. */
 private fun fitInside(page: IntSize, container: Size): Size {
     val pageRatio = page.width.toFloat() / page.height.coerceAtLeast(1)
     val containerRatio = container.width / container.height.coerceAtLeast(1f)

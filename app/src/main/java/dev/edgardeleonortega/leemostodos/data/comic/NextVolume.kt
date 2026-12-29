@@ -6,21 +6,18 @@ import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import dev.edgardeleonortega.leemostodos.domain.model.DocumentFormat
 
-/** Finds the next volume of a series: the next PDF or comic in the same folder of the library. */
+/** Next volume in the same library folder. */
 object NextVolume {
 
     data class Next(val uri: Uri, val name: String)
 
-    /** Formats read page by page that usually come split into volumes. */
     private val SERIES_FORMATS = setOf(DocumentFormat.PDF, DocumentFormat.CBR, DocumentFormat.CBZ)
 
     fun appliesTo(format: DocumentFormat): Boolean = format in SERIES_FORMATS
 
     /**
-     * The file after [uri] in its folder, in natural order ("Vol 9" before "Vol 10"). Only for
-     * documents opened from the library: the access the user gave to the library folder covers
-     * its subfolders. Null for the last one, or a file shared by another app (Android doesn't say
-     * which folder it's in).
+     * Next file in natural order ("Vol 9" before "Vol 10"). Library files only, their tree access
+     * covers the folder. Null for the last one or files shared from other apps.
      */
     fun after(context: Context, uri: Uri): Next? {
         if (!DocumentsContract.isDocumentUri(context, uri) || !isInTree(uri)) return null
@@ -56,8 +53,8 @@ object NextVolume {
     private fun isInTree(uri: Uri): Boolean = uri.pathSegments.firstOrNull() == "tree"
 
     /**
-     * The folder holding [documentId]. Asks the provider first; storage IDs are also paths
-     * ("primary:Manga/Berserk/Vol 1.cbr"), which covers providers that don't answer.
+     * Ask the provider first. Storage IDs are paths anyway ("primary:Manga/Berserk/Vol 1.cbr"), for
+     * providers that don't answer.
      */
     private fun parentOf(context: Context, uri: Uri, documentId: String): String? {
         val path = runCatching { DocumentsContract.findDocumentPath(context.contentResolver, uri)?.path }.getOrNull()

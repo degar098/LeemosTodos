@@ -1,12 +1,10 @@
 package dev.edgardeleonortega.leemostodos.data.book
 
-/** Turns a text selection into a saved word and the sentence it was read in. */
 object WordText {
 
-    /** Longer selections are passages, not words; "My words" isn't for them. */
+    /** Longer than this is a passage, not a word. */
     const val MAX_WORD_LENGTH = 60
 
-    /** How much of the sentence to keep on each side of the word. */
     private const val MAX_SIDE = 140
 
     private val WHITESPACE = Regex("\\s+")
@@ -18,9 +16,8 @@ object WordText {
     }
 
     /**
-     * The sentence around [highlight], from Readium's text around a selection: from the last
-     * sentence end in [before] to the first one in [after]. Very long sentences are cut at a word
-     * boundary with "…".
+     * Sentence around the selection, from Readium's before/after text. Long ones get cut at a word
+     * with "…".
      */
     fun sentence(before: String?, highlight: String, after: String?): String {
         val left = before.orEmpty().let { text ->

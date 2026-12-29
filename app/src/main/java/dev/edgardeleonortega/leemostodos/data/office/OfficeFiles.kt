@@ -12,7 +12,6 @@ import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
 
-/** Opening Office files (in place when possible) and the DOCX -> EPUB conversion. */
 object OfficeFiles {
 
     private const val COPY_DIR = "office"
@@ -23,8 +22,8 @@ object OfficeFiles {
     private const val DOCX_CONVERSION_VERSION = 3 // 3: only safe link targets
 
     /**
-     * Office files are zips and need random access: read in place from Android's descriptor,
-     * or from a cached copy when the descriptor can't seek (a cloud or chat app).
+     * Office files are zips and need random access. Read in place from the fd, or from a cached
+     * copy when the fd can't seek (cloud/chat apps).
      */
     suspend fun openPackage(context: Context, uri: Uri, sizeBytes: Long, extension: String): OoxmlPackage =
         withContext(Dispatchers.IO) {
@@ -32,7 +31,6 @@ object OfficeFiles {
                 ?: OoxmlPackage.open(cachedCopy(context, uri, sizeBytes, extension))
         }
 
-    /** Reused if present. */
     private fun cachedCopy(context: Context, uri: Uri, sizeBytes: Long, extension: String): File {
         val dir = File(context.cacheDir, COPY_DIR).apply { mkdirs() }
         val file = File(dir, "${key("$uri|$sizeBytes")}.$extension")
@@ -50,15 +48,14 @@ object OfficeFiles {
         return file
     }
 
-    /** Converted once and cached. */
     suspend fun docxAsEpub(context: Context, uri: Uri, sizeBytes: Long, fallbackTitle: String): File =
         withContext(Dispatchers.IO) {
             val dir = File(context.cacheDir, DOCX_EPUB_DIR).apply { mkdirs() }
             val id = key("$uri|$sizeBytes|v$DOCX_CONVERSION_VERSION")
             val epub = File(dir, "$id.epub")
             if (!epub.exists() || epub.length() == 0L) {
-                // The DOCX is read in place when Android's descriptor can seek; otherwise a copy
-                // is made for the conversion and deleted afterwards.
+                // Read in place when the fd can seek, otherwise copy it for the conversion and
+                // delete it after.
                 val docx = File(dir, "$id.docx")
                 val temp = File(dir, "$id.tmp")
                 try {
@@ -67,8 +64,7 @@ object OfficeFiles {
                         input.use { source -> docx.outputStream().use { source.copyTo(it) } }
                         OoxmlPackage.open(docx)
                     }
-                    // Write the EPUB while the DOCX is still open: images are streamed straight
-                    // from it.
+                    // Write the EPUB while the DOCX is still open, images stream straight from it.
                     pkg.use { pkg ->
                         val book = DocxConverter.convert(pkg)
                         EpubWriter.write(temp, book, fallbackTitle, identifier = "urn:leemostodos:docx:$id")

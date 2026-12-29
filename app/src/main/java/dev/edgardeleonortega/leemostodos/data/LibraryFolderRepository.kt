@@ -20,9 +20,8 @@ import java.io.File
 enum class LibraryProblem { NO_FOLDER, NO_ACCESS, MISSING }
 
 /**
- * Library folders, each chosen in Android's folder picker with a category. The app keeps read
- * access to those folders and their subfolders across restarts, and to nothing else: it has no
- * storage permission.
+ * Folders picked with the system folder picker. We only ever get access to those, no storage
+ * permission.
  */
 class LibraryFolderRepository(
     context: Context,
@@ -32,24 +31,22 @@ class LibraryFolderRepository(
 ) {
     private val resolver = context.applicationContext.contentResolver
 
-    /** In the order they were added, including folders that aren't available right now. */
     val folders: StateFlow<List<LibraryFolder>> = settings.libraryFolders
 
-    /** Folders the app can still read; what search and the index cover. */
+    /** Only the ones we can still read (search and the index use this). */
     fun accessibleFolders(): List<Uri> = folders.value.map { Uri.parse(it.treeUri) }.filter(::hasAccess)
 
     fun folder(treeUri: String): LibraryFolder? = folders.value.firstOrNull { it.treeUri == treeUri }
 
-    /** Quick check; a folder that was deleted or is on a removed SD card shows up in [isReachable]. */
+    /** Cheap check. Deleted folders or a removed SD card show up in isReachable instead. */
     fun problem(folder: LibraryFolder): LibraryProblem? =
         if (hasAccess(Uri.parse(folder.treeUri))) null else LibraryProblem.NO_ACCESS
 
     suspend fun isReachable(folder: Uri): Boolean = browser.isReachable(folder)
 
     /**
-     * After the user picks a folder and its category. Keeps the access across restarts and moves
-     * the data saved by older versions for files inside it. Picking a folder that's already in
-     * the library just updates its category.
+     * Takes persistable access and migrates old file:// data. Re-adding a folder that's already
+     * there just updates its category.
      */
     suspend fun addFolder(tree: Uri, category: LibraryCategory, customLabel: String?) = withContext(Dispatchers.IO) {
         resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -74,10 +71,7 @@ class LibraryFolderRepository(
         )
     }
 
-    /**
-     * A folder Android stopped giving access to, picked again (maybe at a new place): keeps its
-     * category and position in the list.
-     */
+    /** Re-picked after losing access (maybe somewhere else). Keeps category and position. */
     suspend fun replaceFolder(oldTreeUri: String, tree: Uri) = withContext(Dispatchers.IO) {
         val old = folder(oldTreeUri) ?: return@withContext
         resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -92,13 +86,13 @@ class LibraryFolderRepository(
         if (oldTreeUri != updated.treeUri) releaseAccess(oldTreeUri)
     }
 
-    /** Stops reading the folder. Its files aren't touched. */
+    /** Files aren't touched. */
     fun removeFolder(treeUri: String) {
         settings.setLibraryFolders(folders.value.filter { it.treeUri != treeUri })
         releaseAccess(treeUri)
     }
 
-    /** Fills in names missing from folders saved by the previous version. */
+    /** Folders migrated from the old single-folder setting have no name yet. */
     suspend fun refreshNames() = withContext(Dispatchers.IO) {
         val current = folders.value
         if (current.none { it.name.isEmpty() }) return@withContext
@@ -110,10 +104,7 @@ class LibraryFolderRepository(
         )
     }
 
-    /**
-     * Library folder a document was opened from, by the folder its URI goes through. Null for
-     * files shared by other apps or opened with "Open file".
-     */
+    /** Library folder the URI goes through. Null for files from other apps or "Open file". */
     fun folderOf(document: Uri): LibraryFolder? {
         if (document.pathSegments.firstOrNull() != "tree") return null
         val treeId = runCatching { DocumentsContract.getTreeDocumentId(document) }.getOrNull() ?: return null
@@ -126,10 +117,7 @@ class LibraryFolderRepository(
 
     fun categoryOf(document: Uri): LibraryCategory? = folderOf(document)?.category
 
-    /**
-     * Where the folder picker opens: the library folder of a version that read storage by path,
-     * so picking it again is one tap. Otherwise wherever Android chooses.
-     */
+    /** Opens at the old path-based library folder so re-picking it is one tap. */
     fun pickerStart(): Uri? {
         if (folders.value.isNotEmpty()) return null
         val legacy = settings.legacyLibraryPath ?: return null
@@ -137,13 +125,12 @@ class LibraryFolderRepository(
         return DocumentsContract.buildDocumentUri(SafPaths.EXTERNAL_STORAGE_AUTHORITY, id)
     }
 
-    /** The picker opened at a folder of the library, to pick it again. */
     fun pickerStart(folder: LibraryFolder): Uri? = runCatching {
         val tree = Uri.parse(folder.treeUri)
         DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
     }.getOrNull()
 
-    /** Name of the old library folder, to ask the user to pick it again. Null once migrated. */
+    /** Null once migrated. */
     fun legacyFolderName(): String? =
         settings.legacyLibraryPath?.takeIf { folders.value.isEmpty() }?.let { File(it).name.ifEmpty { null } }
 
@@ -170,13 +157,12 @@ class LibraryFolderRepository(
     private fun hasAccess(tree: Uri): Boolean =
         resolver.persistedUriPermissions.any { it.uri == tree && it.isReadPermission }
 
-    /** Unless another library folder is the same one. */
+    /** unless another library entry uses the same tree */
     private fun releaseAccess(treeUri: String) {
         if (folders.value.any { it.treeUri == treeUri }) return
         runCatching { resolver.releasePersistableUriPermission(Uri.parse(treeUri), Intent.FLAG_GRANT_READ_URI_PERMISSION) }
     }
 
-    /** A label only makes sense for "Other", and an empty one isn't kept. */
     private fun String?.cleanLabel(category: LibraryCategory): String? =
         this?.trim()?.take(MAX_LABEL)?.ifEmpty { null }?.takeIf { category == LibraryCategory.OTHER }
 

@@ -7,7 +7,6 @@ import androidx.compose.ui.text.font.FontFamily
 /** Document content (TXT, cells...) stays on the system font; it's easier for long reading. */
 val ReadingFontFamily: FontFamily = FontFamily.Default
 
-/** App-wide text styles in the font chosen in Settings. */
 fun typographyFor(font: UiFont): Typography {
     val base = Typography()
     if (font == UiFont.SYSTEM) return base

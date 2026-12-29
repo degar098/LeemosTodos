@@ -8,11 +8,9 @@ import dev.edgardeleonortega.leemostodos.data.local.SavedWordDao
 import dev.edgardeleonortega.leemostodos.data.storage.SafPaths
 
 /**
- * Earlier versions read storage by path, so recents, reading progress, bookmarks, highlights and
- * saved words were stored under file:// URIs. When the user picks the library folder, the ones
- * for files inside it move to the URIs Android gives for that folder, so nothing is lost.
- * Entries for files outside it stay as they were: they open again once a folder holding them is
- * chosen.
+ * Old versions stored everything under file:// URIs. When a library folder is picked, rows for
+ * files inside it move to that folder's content URIs. Anything outside stays until a folder
+ * containing it is added.
  */
 class LegacyMigration(
     private val documents: DocumentDao,

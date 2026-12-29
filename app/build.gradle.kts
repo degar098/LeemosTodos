@@ -1,9 +1,8 @@
 import java.util.Properties
 
-// Release signing comes from keystore.properties in the project root (never committed, see
-// .gitignore): storeFile, storePassword, keyAlias, keyPassword. Without it, release builds use the
-// debug key: good for trying the optimized build on a phone (it installs over the debug app and
-// keeps its data), never for Play, which rejects debug-signed uploads.
+// Release signing reads keystore.properties from the project root (gitignored): storeFile,
+// storePassword, keyAlias, keyPassword. Without it release builds fall back to the debug key,
+// fine for trying the optimized build on a phone but Play won't take it.
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use { load(it) }
@@ -44,7 +43,7 @@ android {
 
     buildTypes {
         release {
-            // R8: removes unused code, shortens names and optimizes; then unused resources go.
+            // R8: shrink + obfuscate, then drop unused resources.
             isMinifyEnabled = true
             isShrinkResources = true
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
@@ -63,8 +62,7 @@ android {
     buildFeatures {
         compose = true
     }
-    // Only the app's 7 languages: libraries bring translations for dozens more that would never
-    // show.
+    // Only our 7 languages, libraries bring dozens more we'd never show.
     androidResources {
         localeFilters += listOf("es", "en", "de", "fr", "it", "ja", "zh-rCN")
     }

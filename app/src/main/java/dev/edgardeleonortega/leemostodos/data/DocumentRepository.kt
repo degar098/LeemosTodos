@@ -39,8 +39,8 @@ class DocumentRepository(
     private val progressLock = Mutex()
 
     /**
-     * Not tied to the reader's lifecycle: leaving the reader destroys its scope and the last page
-     * would be lost. Only the latest value per document is written.
+     * Not tied to the reader's scope or the last page would be lost on exit. Only the latest value
+     * per document gets written.
      */
     fun saveProgressLater(uri: String, progress: Float, position: String?) {
         pendingProgress[uri] = progress to position
@@ -55,10 +55,10 @@ class DocumentRepository(
     fun observeRecent(): Flow<List<Document>> =
         dao.observeAll().map { list -> list.mapNotNull { it.toDomain() } }
 
-    /** Whether [uri] is one of the recent documents (the widget may only open those). */
+    /** The widget may only open recents. */
     suspend fun isRecent(uri: String): Boolean = dao.get(uri) != null
 
-    /** Call right after the user picks a file in the system picker. */
+    /** Call right after picking a file in the system picker. */
     fun rememberAccess(uri: Uri) {
         storage.takePersistablePermission(uri)
     }
@@ -96,10 +96,9 @@ class DocumentRepository(
 
     suspend fun openComic(uri: Uri, sizeBytes: Long): ComicDocument = storage.openComic(uri, sizeBytes)
 
-    /** The next PDF or comic in the document's library folder, if any. */
     fun nextVolume(uri: Uri): NextVolume.Next? = storage.nextVolume(uri)
 
-    /** Frees a finished comic's extracted pages. Outlives the reader, like [saveProgressLater]. */
+    /** Outlives the reader, same as saveProgressLater. */
     fun evictComicLater(uri: Uri, sizeBytes: Long) {
         scope.launch(Dispatchers.IO) { runCatching { storage.evictComic(uri, sizeBytes) } }
     }
@@ -108,7 +107,6 @@ class DocumentRepository(
 
     suspend fun openXlsx(uri: Uri, sizeBytes: Long): XlsxWorkbook = storage.openXlsx(uri, sizeBytes)
 
-    /** Local EPUB for the book reader (a copy, or the FB2/DOCX conversion). */
     suspend fun bookFile(document: Document): java.io.File = storage.bookFile(
         uri = Uri.parse(document.uri),
         format = document.format,

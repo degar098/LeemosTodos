@@ -73,7 +73,6 @@ import dev.edgardeleonortega.leemostodos.domain.model.DocumentFormat
 import dev.edgardeleonortega.leemostodos.domain.model.LibraryFolder
 import dev.edgardeleonortega.leemostodos.ui.common.DocumentCover
 
-/** Each one is a bottom bar tab. */
 enum class LibrarySection { FOLDER, RECENT }
 
 /** 2:3, like a book or a manga volume. */
@@ -112,13 +111,12 @@ fun LibraryScreen(
         }
     }
 
-    // Adding a folder: Android's folder picker, then the category.
     val addPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
         if (tree != null) viewModel.onFolderPicked(tree)
     }
     val onAddFolder = { addPicker.launch(viewModel.pickerStart()) }
 
-    // Picking again a folder that lost access or moved.
+    // Re-picking a folder that lost access or moved.
     var replacing by rememberSaveable { mutableStateOf<String?>(null) }
     val replacePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
         val target = cards?.firstOrNull { it.folder.treeUri == replacing }?.folder
@@ -285,7 +283,6 @@ private fun FolderTab(
     onGoUp: () -> Unit,
     onGoTo: (Int) -> Unit,
     onRefresh: () -> Unit,
-    /** The folder lost access or moved: pick it again. */
     onPickAgain: () -> Unit,
     onRemove: () -> Unit,
 ) {
@@ -328,9 +325,8 @@ private fun FolderTab(
                     body = tr(R.string.no_documents_here_body),
                 )
                 gridView -> BoxWithConstraints(Modifier.fillMaxSize()) {
-                    // Covers use ~104 dp columns; folders are smaller, one extra per row. The grid
-                    // is split into
-                    // (covers × folders) cells so both line up.
+                    // Covers use ~104 dp columns, folders are smaller (one extra per row). The grid
+                    // is split into covers × folders cells so both line up.
                     val bookColumns = (maxWidth / 104.dp).toInt().coerceAtLeast(3)
                     val folderColumns = bookColumns + 1
                     // Folders already come first; split once per listing.
@@ -391,7 +387,7 @@ private fun FolderTab(
     }
 }
 
-/** Breadcrumb (Reading › Novels › Fantasy) with up and refresh buttons. */
+/** Breadcrumb with up and refresh. */
 @Composable
 private fun PathBar(
     state: FolderUiState,
@@ -450,7 +446,6 @@ private fun PathBar(
     }
 }
 
-/** Horizontal row of unfinished recent documents. */
 @Composable
 internal fun ContinueReadingRow(documents: List<Document>, horizontalPadding: Dp, onOpen: (Uri) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp)) {
@@ -508,7 +503,6 @@ private fun ContinueCard(document: Document, onClick: () -> Unit) {
     }
 }
 
-/** Small square tile with the icon and the name inside. */
 @Composable
 private fun FolderCell(entry: FolderEntry, onClick: () -> Unit) {
     Box(Modifier.padding(4.dp)) {

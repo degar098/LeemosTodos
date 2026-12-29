@@ -27,7 +27,7 @@ interface SavedWordDao {
     @Query("SELECT DISTINCT documentUri FROM saved_words")
     suspend fun documentUris(): List<String>
 
-    /** The document is now reached through another URI (see LegacyMigration). */
+    /** Document reached through another URI now (LegacyMigration). */
     @Query("UPDATE saved_words SET documentUri = :newUri WHERE documentUri = :oldUri")
     suspend fun moveDocument(oldUri: String, newUri: String)
 }

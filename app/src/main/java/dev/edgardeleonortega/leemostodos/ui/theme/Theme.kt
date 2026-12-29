@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 private val PaperColors = lightColorScheme(
     primary = Navy,
     onPrimary = Color.White,
-    // FABs ("Open file", "New folder").
+    // FABs
     primaryContainer = Navy,
     onPrimaryContainer = Color.White,
     inversePrimary = Yellow,
@@ -55,7 +55,7 @@ private val PaperColors = lightColorScheme(
 private val NightColors = darkColorScheme(
     primary = Yellow,
     onPrimary = YellowInk,
-    // FABs ("Open file", "New folder").
+    // FABs
     primaryContainer = SkyDeep,
     onPrimaryContainer = Color.White,
     inversePrimary = Navy,

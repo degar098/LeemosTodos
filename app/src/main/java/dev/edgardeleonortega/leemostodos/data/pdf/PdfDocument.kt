@@ -18,8 +18,8 @@ import kotlinx.coroutines.withContext
 import kotlin.math.sqrt
 
 /**
- * Coroutine-safe wrapper around [PdfRenderer], which allows one open page at a time and isn't
- * thread-safe, so every render goes through a [Mutex].
+ * PdfRenderer only allows one open page at a time and isn't thread-safe, so every render goes
+ * through a Mutex.
  */
 class PdfDocument private constructor(
     private val fileDescriptor: ParcelFileDescriptor,

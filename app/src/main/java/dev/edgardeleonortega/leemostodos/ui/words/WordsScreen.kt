@@ -117,7 +117,6 @@ class WordsViewModel(application: Application) : AndroidViewModel(application) {
     }
 }
 
-/** "My words": what the user saved while reading, with the sentence and the book it came from. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordsScreen(onBack: () -> Unit, viewModel: WordsViewModel = viewModel(factory = WordsViewModel.Factory)) {

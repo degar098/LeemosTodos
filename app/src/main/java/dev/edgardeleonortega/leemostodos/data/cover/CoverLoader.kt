@@ -34,19 +34,17 @@ class CoverLoader(context: Context) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount
     }
 
-    /** Two at a time so fast scrolling doesn't bog the phone down. */
+    /** 2 at a time, fast scrolling bogs the phone down otherwise. */
     private val extractions = Semaphore(permits = 2)
 
     init {
-        // "No cover" markers are cleared on every app start, so an extractor fix (or a changed
-        // file)
-        // gets picked up.
+        // Clear "no cover" markers on start so extractor fixes or changed files get retried.
         Thread {
             dir.listFiles { f -> f.name.endsWith(".none") }?.forEach { it.delete() }
         }.start()
     }
 
-    /** Memory only, to draw already loaded covers without flicker. */
+    /** Memory only, avoids flicker for covers already loaded. */
     fun cached(uri: Uri, sizeBytes: Long): Bitmap? = memory.get(key(uri, sizeBytes))
 
     suspend fun load(uri: Uri, format: DocumentFormat, sizeBytes: Long): Bitmap? {
@@ -89,8 +87,7 @@ class CoverLoader(context: Context) {
                     temp.renameTo(file)
                     memory.put(key, bitmap)
                 } else if (!failed) {
-                    // Only mark "no cover" when the file really has none; on errors, retry next
-                    // time.
+                    // Only mark .none when there's really no cover. Errors get retried next time.
                     noCover.createNewFile()
                 }
                 bitmap

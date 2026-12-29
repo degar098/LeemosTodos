@@ -14,9 +14,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /**
- * Redraws the widget when what it shows changes: a document opened, the percent read, a file
- * removed, the privacy setting. Waits for things to settle so paging through a comic doesn't
- * redraw it on every page. With no widget on the home screen, updateAll does nothing.
+ * Redraws the widget when what it shows changes (opened doc, percent, removed file, privacy
+ * setting). Debounced so paging through a comic doesn't redraw on every page. updateAll does
+ * nothing if there's no widget.
  */
 object ReadingWidgetUpdater {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

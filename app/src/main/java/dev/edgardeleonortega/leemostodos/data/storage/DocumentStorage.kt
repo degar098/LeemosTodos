@@ -30,8 +30,8 @@ data class DocumentInfo(
 )
 
 /**
- * Documents come through Android (content:// URIs): from the library folder the user chose, the
- * "Open file" picker or "Open with" in another app. The app never reads storage by path.
+ * Everything comes through Android as content:// URIs (library folders, "Open file", "Open with").
+ * Nothing is read by path.
  */
 class DocumentStorage(context: Context) {
 
@@ -96,8 +96,8 @@ class DocumentStorage(context: Context) {
     }
 
     /**
-     * PdfRenderer needs a seekable descriptor. Some providers (cloud, attachments) hand out a pipe,
-     * so the file gets copied to the cache first.
+     * PdfRenderer needs a seekable fd. Some providers (cloud, attachments) give a pipe, so it gets
+     * copied to the cache first.
      */
     suspend fun openPdf(uri: Uri): PdfDocument = withContext(Dispatchers.IO) {
         val direct = resolver.openFileDescriptor(uri, "r") ?: throw IOException(tr(R.string.err_open_pdf))
@@ -129,7 +129,6 @@ class DocumentStorage(context: Context) {
         }
     }
 
-    /** Local EPUB for Readium: the cached copy, or the FB2/DOCX conversion. */
     suspend fun bookFile(uri: Uri, format: DocumentFormat, sizeBytes: Long, title: String): File = when (format) {
         DocumentFormat.EPUB -> EpubFiles.cachedCopy(appContext, uri, sizeBytes)
         DocumentFormat.FB2 -> Fb2Book.cachedEpub(appContext, uri, sizeBytes, title)

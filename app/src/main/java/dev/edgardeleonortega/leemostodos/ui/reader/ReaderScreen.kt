@@ -76,7 +76,6 @@ import dev.edgardeleonortega.leemostodos.ui.reader.txt.TxtReader
 @Composable
 fun ReaderScreen(
     onBack: () -> Unit,
-    /** Opens the next volume in place of this one. */
     onOpenNext: (Uri) -> Unit = {},
     viewModel: ReaderViewModel = viewModel(factory = ReaderViewModel.Factory),
 ) {
@@ -149,9 +148,8 @@ fun ReaderScreen(
     }
 
     Scaffold(
-        // safeDrawing keeps content out from under the camera cutout. In the page viewer the image
-        // is
-        // edge to edge and the bar floats on top.
+        // safeDrawing keeps content out from under the camera cutout. The page viewer goes edge to
+        // edge with the bar floating on top.
         contentWindowInsets = if (isPages) WindowInsets(0) else WindowInsets.safeDrawing,
         topBar = { if (!isPages) topBar() },
     ) { padding ->
@@ -285,10 +283,7 @@ fun ReaderScreen(
     }
 }
 
-/**
- * "Next in this folder", the file name (up to three lines, so long names still read) and
- * Continue. Shown on the last page.
- */
+/** Shown on the last page. Up to three lines for the name, some are really long. */
 @Composable
 private fun NextVolumeCard(name: String, onOpen: () -> Unit, onDismiss: () -> Unit) {
     Surface(
@@ -329,7 +324,6 @@ private fun NextVolumeCard(name: String, onOpen: () -> Unit, onDismiss: () -> Un
     }
 }
 
-/** Ribbon (toggle here) and bookmark list, for the top bar. */
 @Composable
 private fun BookmarkButtons(bookmarked: Boolean, onToggle: () -> Unit, onOpenList: () -> Unit) {
     IconButton(onClick = onToggle) {
@@ -346,7 +340,6 @@ private fun BookmarkButtons(bookmarked: Boolean, onToggle: () -> Unit, onOpenLis
 /** Land one line above the match for context. */
 private fun searchJumpTarget(block: Int) = (block - 1).coerceAtLeast(0)
 
-/** Page bookmarks for PDFs, comics and slides; paragraph bookmarks for TXT. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PageBookmarksSheet(
@@ -378,7 +371,6 @@ private fun PageBookmarksSheet(
     }
 }
 
-/** Settings option. */
 @Composable
 private fun KeepScreenOn(enabled: Boolean) {
     val view = LocalView.current

@@ -19,14 +19,11 @@ import java.util.zip.Inflater
 import java.util.zip.InflaterInputStream
 
 /**
- * Read-only zip with random access, over a [FileChannel] instead of a path.
- *
- * java.util.zip.ZipFile only opens paths, and without all-files access the app has none: documents
- * come as descriptors from Android. This reads the central directory once and then any entry
- * straight from the descriptor, so CBZ and Office files open without being copied. Supports
- * stored and deflated entries and ZIP64; names that aren't UTF-8 are read as Latin-1.
- *
- * Entries can be read from several threads at once (positional reads don't share a cursor).
+ * Read-only zip with random access over a FileChannel. java.util.zip.ZipFile only takes paths, and
+ * without storage permission we don't have any: Android just hands out descriptors. This reads the
+ * central directory once, then any entry straight from the fd, so CBZ and Office files open without
+ * copying. Stored/deflated, ZIP64, non-UTF-8 names read as Latin-1. Fine to read from several
+ * threads (positional reads, no shared cursor).
  */
 class ChannelZip private constructor(
     private val channel: FileChannel,
@@ -203,8 +200,8 @@ class ChannelZip private constructor(
     }
 
     /**
-     * Raw deflate needs one extra dummy byte at the end of the input to finish (what ZipFile does
-     * internally too).
+     * Raw deflate needs an extra dummy byte at the end to finish (ZipFile does the same
+     * internally).
      */
     private class EntryInflaterStream(input: InputStream) :
         InflaterInputStream(input, Inflater(true), BUFFER_SIZE) {
@@ -258,10 +255,7 @@ class ChannelZip private constructor(
             return ChannelZip(stream.channel, stream)
         }
 
-        /**
-         * The zip behind [uri], read in place. Null when the descriptor can't seek (a pipe from a
-         * cloud or chat app): those have to be copied first.
-         */
+        /** Null when the fd can't seek (a pipe from a cloud/chat app), those need copying first. */
         fun open(resolver: ContentResolver, uri: Uri): ChannelZip? {
             val pfd = resolver.openFileDescriptor(uri, "r") ?: return null
             val stream = ParcelFileDescriptor.AutoCloseInputStream(pfd)
@@ -274,7 +268,6 @@ class ChannelZip private constructor(
             return ChannelZip(channel, stream)
         }
 
-        /** Whether [uri] starts like a zip, without reading the rest. */
         fun looksLikeZip(resolver: ContentResolver, uri: Uri): Boolean = runCatching {
             resolver.openInputStream(uri)?.use { input ->
                 val header = ByteArray(MAGIC.size)

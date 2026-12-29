@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/** "My words". Writes run in the app scope so a word saved right before closing the book is kept. */
+/** "My words". App scope so a word saved right before closing the book is kept. */
 class SavedWordRepository(private val dao: SavedWordDao, private val scope: CoroutineScope) {
 
     fun observeAll(): Flow<List<SavedWord>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
@@ -29,7 +29,7 @@ class SavedWordRepository(private val dao: SavedWordDao, private val scope: Coro
         scope.launch { dao.delete(id) }
     }
 
-    /** Undo for [delete]: puts the same row back, id included. */
+    /** Undo for delete, same id. */
     fun restore(word: SavedWord) {
         scope.launch { dao.insert(word.toEntity()) }
     }

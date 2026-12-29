@@ -32,7 +32,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** Quick filters by document type. */
 enum class FormatFilter(private val labelRes: Int, val formats: Set<DocumentFormat>) {
     ALL(R.string.filter_all, DocumentFormat.entries.toSet()),
     PDF(0, setOf(DocumentFormat.PDF)),
@@ -58,7 +57,6 @@ class SearchViewModel(
     documents: DocumentRepository,
 ) : ViewModel() {
 
-    /** Every library folder the app can read: search covers all of them. */
     private val trees: List<Uri> = folders.accessibleFolders()
 
     /** Compose state so the cursor doesn't jump while typing. */
@@ -75,8 +73,8 @@ class SearchViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     /**
-     * null = nothing to search yet (empty text and the "All" filter). Empty text with a filter
-     * lists everything of that type ("all my PDFs").
+     * null = nothing to search yet (empty text with the "All" filter). Empty text with a filter
+     * lists everything of that type.
      */
     val results: StateFlow<List<IndexedFile>?> =
         combine(snapshotFlow { query }.debounce(150), _filter) { q, f -> q.trim() to f }

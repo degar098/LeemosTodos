@@ -4,9 +4,8 @@ import android.os.Environment
 import java.io.File
 
 /**
- * Maps between storage document IDs ("primary:Manga/Berserk") and the paths they stand for.
- * Only for moving data saved by versions that read storage by path, and to open the folder
- * picker where the old library was. Never used to read files.
+ * Storage document IDs ("primary:Manga/Berserk") <-> paths. Only for migrating data from the
+ * path-based versions and opening the picker where the old library was. Never used to read files.
  */
 object SafPaths {
     const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"

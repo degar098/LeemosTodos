@@ -44,11 +44,8 @@ import org.readium.r2.navigator.input.TapEvent
 import org.readium.r2.shared.ExperimentalReadiumApi
 
 /**
- * EPUB/FB2/DOCX reader on Readium.
- *
- * - The book always takes the full screen at a fixed size; the top and bottom bars draw OVER
- *   the text, so toggling the UI never repaginates.
- * - Swiping turns pages (Readium handles it); a tap toggles the UI.
+ * EPUB/FB2/DOCX reader on Readium. The bars draw over the book (fixed size) so toggling the UI
+ * never repaginates. Swipe turns pages, tap toggles the UI.
  */
 class BookReaderActivity : FragmentActivity() {
 
@@ -72,15 +69,14 @@ class BookReaderActivity : FragmentActivity() {
             BookReaderViewModel.factory(uri, container, this, intent.getStringExtra(EXTRA_POSITION)),
         )[BookReaderViewModel::class.java]
 
-        // Must run BEFORE super.onCreate, which is where Android recreates the Readium fragment on
+        // Has to run before super.onCreate, that's where Android recreates the Readium fragment on
         // rotation.
         supportFragmentManager.fragmentFactory = NavigatorFragmentFactory(viewModel)
         val restoredWithoutBook = savedInstanceState != null && viewModel.navigatorFragmentFactory == null
         super.onCreate(savedInstanceState)
         if (restoredWithoutBook) {
-            // Process death while in the background restored an empty fragment. Drop it and open
-            // the
-            // book normally.
+            // After process death Android restores an empty fragment. Drop it and open the book
+            // normally.
             supportFragmentManager.findFragmentByTag(NAVIGATOR_TAG)?.let { stale ->
                 supportFragmentManager.commitNow { remove(stale) }
             }
@@ -144,14 +140,13 @@ class BookReaderActivity : FragmentActivity() {
             }
         }
 
-        // Attach the Readium navigator once the book is ready.
         lifecycleScope.launch {
             val state = viewModel.state.first { it !is BookReaderState.Loading }
             if (state is BookReaderState.Ready) lifecycle.withStarted { attachNavigator() }
         }
     }
 
-    /** Explains how to change or remove a highlight the first time one is made. */
+    /** Shown once, the first time a highlight is made. */
     private fun showHighlightHintOnce() {
         val prefs = getSharedPreferences(HINTS_PREFS, MODE_PRIVATE)
         if (prefs.getBoolean(KEY_HIGHLIGHT_HINT, false)) return
@@ -264,7 +259,6 @@ class BookReaderActivity : FragmentActivity() {
         }
     }
 
-    /** Creates the Readium fragment with the open book (or an empty one while it loads). */
     private class NavigatorFragmentFactory(private val viewModel: BookReaderViewModel) : FragmentFactory() {
         override fun instantiate(classLoader: ClassLoader, className: String): Fragment {
             if (className == EpubNavigatorFragment::class.java.name) {

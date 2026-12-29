@@ -1,8 +1,7 @@
 # R8 rules for LeemosTodos (release builds).
 #
-# Most libraries bring their own rules: libarchive keeps its JNI classes, and AndroidX, Room,
-# Glance, kotlinx and the WebView JavaScript interfaces Readium uses are covered by theirs or by
-# proguard-android-optimize.txt. Add a rule here only for code reached by reflection or JNI.
+# Most libraries ship their own rules (libarchive's JNI, AndroidX, Room, Glance, Readium's JS
+# interfaces). Only add rules here for code reached through reflection or JNI.
 
 # Readable stack traces in Play Console crash reports (upload the mapping file with each release).
 -keepattributes SourceFile,LineNumberTable

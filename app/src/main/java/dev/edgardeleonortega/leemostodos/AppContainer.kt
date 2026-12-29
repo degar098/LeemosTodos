@@ -18,9 +18,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 
-/** Manual DI: the shared objects are created here. */
+/** Manual DI container. */
 class AppContainer(context: Context) {
-    /** Outlives screens, for work like indexing the library folder. */
+    /** For work that outlives a screen, like indexing. */
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val database = AppDatabase.build(context)

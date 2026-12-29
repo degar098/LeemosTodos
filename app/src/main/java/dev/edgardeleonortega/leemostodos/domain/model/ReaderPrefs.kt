@@ -32,7 +32,6 @@ enum class ReaderFont(private val labelRes: Int, val cssFamily: String?) {
     val label: String get() = tr(labelRes)
 }
 
-/** Book reader appearance, shared by all books. */
 data class ReaderPrefs(
     /** Percent; 100 = the book's size. */
     val textZoom: Int = 100,
